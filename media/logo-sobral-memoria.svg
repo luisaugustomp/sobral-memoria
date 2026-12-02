@@ -1,6 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Logo Sobral, Lugar de Memória">
-  <rect x="2" y="2" width="60" height="60" rx="18" fill="#237487"/>
-  <!-- Arco simples em forma fechada preenchida (100% compatível com qualquer navegador ou gráfica) -->
-  <path fill="#FFFFFF" d="M32 14C22.6 14 15 21.6 15 31v14a3.5 3.5 0 0 0 7 0V31c0-5.5 4.5-10 10-10s10 4.5 10 10v14a3.5 3.5 0 0 0 7 0V31c0-9.4-7.6-17-17-17Z"/>
-  <circle cx="32" cy="40.5" r="5.5" fill="#F2C15A"/>
+  <!-- Fundo azul-turquesa de Sobral -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#1F6273"/>
+  <!-- Brilho suave do entardecer dentro do selo -->
+  <circle cx="32" cy="36" r="17" fill="#2A7A8E"/>
+  <!-- Sol dourado nascendo no vão do arco -->
+  <circle cx="32" cy="38.5" r="5.4" fill="#F2C15A"/>
+  <!-- Arco de Sobral equilibrado: moldura clássica simples + coroa suave -->
+  <path fill="#FFFFFF" d="M30 11.2a2 2 0 1 1 4 0V14h4.5a1.5 1.5 0 0 1 1.5 1.5V18h7a1.5 1.5 0 0 1 0 3h-2v23.5h-7.8V35.2a5.2 5.2 0 0 0-10.4 0v9.3H19V21h-2a1.5 1.5 0 0 1 0-3h7v-2.5A1.5 1.5 0 0 1 25.5 14H30v-2.8Z"/>
+  <!-- Friso dourado característico do Arco -->
+  <rect x="21.5" y="22.8" width="21" height="2.4" rx="1.2" fill="#F2C15A"/>
+  <!-- Onda suave do Rio Acaraú na base -->
+  <path fill="#9CD6E0" d="M11 49.2c4.8-2.4 9.2-2.4 14 0 4.4 2.2 8.8 2.2 14 0 4.8-2.4 9.2-2.4 14 0a1.8 1.8 0 0 1-1.6 3.2c-3.8-1.9-7-1.9-10.8 0-5.8 2.9-11.4 2.9-17.2 0-3.8-1.9-7-1.9-10.8 0a1.8 1.8 0 0 1-1.6-3.2Z"/>
 </svg>
