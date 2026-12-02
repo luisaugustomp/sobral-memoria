@@ -163,8 +163,7 @@
             <p class="section-lead">Você já brincou aqui, veio pra alguma novena ou tem alguém da família que morava por perto? Envie sua lembrança pra nossa equipe colocar no site!</p>
           </div>
           <div>
-            <form class="memory-form" action="https://formsubmit.co/luisaugusto12345@hotmail.com" method="POST" data-memory-wall="praca-do-patrocinio" data-place-label="Praça do Patrocínio">
-              <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+            <form class="memory-form" data-memory-wall="praca-do-patrocinio" data-place-label="Praça do Patrocínio">
               <div class="field-row">
                 <div class="field-group">
                   <label for="nome-patrocinio">Seu nome ou apelido</label>
@@ -179,13 +178,9 @@
                 <label for="texto-patrocinio">Sua lembrança deste lugar</label>
                 <textarea id="texto-patrocinio" name="lembranca" placeholder="Conta pra gente o que esse lugar representa pra você..." maxlength="800" required></textarea>
               </div>
-              <div class="field-group">
-                <label for="contato-patrocinio">WhatsApp ou e-mail (opcional)</label>
-                <input id="contato-patrocinio" name="contato" type="text" placeholder="Caso queira enviar uma foto antiga" maxlength="80" />
-              </div>
-              <p class="form-hint"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Sua lembrança é enviada diretamente para nossa equipe revisar e publicar nesta página.</p>
+              <p class="form-hint"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Ao tocar abaixo, seu WhatsApp abre na hora com a mensagem prontinha para nossa equipe colocar no site. Se tiver foto antiga, já pode mandar lá também.</p>
               <div class="form-actions">
-                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Enviar minha lembrança</button>
+                <button type="submit" class="btn btn-whatsapp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Enviar no WhatsApp</button>
               </div>
               <div class="form-feedback" data-form-feedback role="status" aria-live="polite"></div>
             </form>

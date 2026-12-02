@@ -1,17 +1,15 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   SOBRAL, LUGAR DE MEMÓRIA — Interações, Animações & Envio para E-mail
-   · Envio real de todas as memórias para luisaugusto12345@hotmail.com (FormSubmit)
+   SOBRAL, LUGAR DE MEMÓRIA — Interações, Animações & Envio para WhatsApp
+   · Envio direto das memórias formatadas para o WhatsApp 5588999330404
    · Comparador interativo Antes & Depois (toque + mouse + teclado)
-   · Barra de progresso de leitura + Reveal suave + Lightbox + WhatsApp
+   · Barra de progresso de leitura + Reveal suave + Lightbox + Compartilhar
    ═══════════════════════════════════════════════════════════════════════ */
 
 (function () {
   'use strict';
 
-  const DESTINATION_EMAIL = 'luisaugusto12345@hotmail.com';
-  const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${DESTINATION_EMAIL}`;
+  const WHATSAPP_NUMBER = '5588999330404';
 
-  // Ativa animações progressivas apenas quando JS está ativo e sem preferência de redução
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!prefersReduced) {
     document.documentElement.classList.add('js-motion');
@@ -37,7 +35,7 @@
   }
   window.sobralToast = showToast;
 
-  // ── Reveal fluido na rolagem (com atraso suave em cartões irmãos) ──
+  // ── Reveal fluido na rolagem ──
   const revealNodes = document.querySelectorAll('[data-reveal]');
   if (revealNodes.length > 0 && 'IntersectionObserver' in window && !prefersReduced) {
     const io = new IntersectionObserver(
@@ -155,7 +153,7 @@
     });
   });
 
-  // ── Compartilhar no WhatsApp e nativo ──
+  // ── Compartilhar página no WhatsApp e nativo ──
   document.querySelectorAll('[data-whatsapp-share]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const placeName = btn.getAttribute('data-place-name') || document.title;
@@ -216,14 +214,27 @@
     });
   });
 
-  // ── Formulário + Mural com envio real para luisaugusto12345@hotmail.com ──
+  // ── Formulário + Mural com envio instantâneo para WhatsApp 5588999330404 ──
+  function buildWhatsAppMemoryUrl(placeLabel, name, age, text) {
+    const lines = [
+      'Olá! Quero compartilhar uma memória para o site *Sobral, Lugar de Memória*.',
+      '',
+      `*Lugar:* ${placeLabel}`,
+      `*Nome:* ${name}`
+    ];
+    if (age) {
+      lines.push(`*Idade / Bairro:* ${age}`);
+    }
+    lines.push('', '*Minha lembrança:*', text);
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+  }
+
   document.querySelectorAll('[data-memory-wall]').forEach((form) => {
     const wallId = form.getAttribute('data-memory-wall');
     const wallKey = 'sobral-wall-' + wallId;
     const placeLabel = form.getAttribute('data-place-label') || 'Sobral';
     const listEl = document.querySelector(`[data-memory-list="${wallId}"]`);
     const feedbackEl = form.querySelector('[data-form-feedback]');
-    const submitBtn = form.querySelector('button[type="submit"]');
 
     function loadItems() {
       try {
@@ -246,12 +257,12 @@
       items.forEach((item) => {
         const card = document.createElement('div');
         card.className = 'visitor-memory-item';
-        const zapMsg = `Minha lembrança sobre ${placeLabel} (Sobral, Lugar de Memória) — ${item.name}: "${item.text}" ${window.location.href}`;
+        const resendUrl = buildWhatsAppMemoryUrl(placeLabel, item.name, item.age || '', item.text);
         card.innerHTML = `
           <p class="visitor-memory-text">“${escapeHtml(item.text)}”</p>
           <div class="visitor-memory-meta">
             <span><i class="fa-solid fa-heart" aria-hidden="true"></i> ${escapeHtml(item.name)}${item.age ? ' · ' + escapeHtml(item.age) : ''} · ${escapeHtml(item.date)}</span>
-            <a href="https://wa.me/?text=${encodeURIComponent(zapMsg)}" target="_blank" rel="noopener">Mandar no Zap</a>
+            <a href="${resendUrl}" target="_blank" rel="noopener">Enviar no WhatsApp</a>
           </div>
         `;
         listEl.appendChild(card);
@@ -260,19 +271,14 @@
 
     renderList();
 
-    form.addEventListener('submit', async (e) => {
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
       const nameInput = form.querySelector('[name="nome"]');
       const ageInput = form.querySelector('[name="idade"]');
-      const contactInput = form.querySelector('[name="contato"]');
       const textInput = form.querySelector('[name="lembranca"]');
-      const honeyInput = form.querySelector('[name="_honey"]');
-
-      if (honeyInput && honeyInput.value) return; // anti-spam
 
       const name = (nameInput?.value || '').trim() || 'Vizinho(a) sobralense';
       const age = (ageInput?.value || '').trim();
-      const contact = (contactInput?.value || '').trim();
       const text = (textInput?.value || '').trim();
 
       if (!text) {
@@ -281,15 +287,9 @@
         return;
       }
 
-      const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Enviando sua lembrança...';
-      }
-
       const today = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
 
-      // Salva localmente para que o visitante veja sua história na hora
+      // Guarda no mural local da pessoa
       const items = loadItems();
       items.unshift({ name, age, text, date: today });
       try {
@@ -297,54 +297,17 @@
       } catch (_) {}
       renderList();
 
-      // Envia por e-mail para luisaugusto12345@hotmail.com via FormSubmit
-      const payload = {
-        _subject: `Nova memória de Sobral — ${placeLabel}`,
-        _template: 'table',
-        _captcha: 'false',
-        Lugar: placeLabel,
-        Nome: name,
-        'Idade ou relação com o lugar': age || 'Não informada',
-        'Contato opcional': contact || 'Não informado',
-        Lembrança: text,
-        Página: window.location.href,
-        Data: today
-      };
+      const waUrl = buildWhatsAppMemoryUrl(placeLabel, name, age, text);
+      textInput.value = '';
 
-      try {
-        const res = await fetch(FORMSUBMIT_ENDPOINT, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json'
-          },
-          body: JSON.stringify(payload)
-        });
-
-        if (!res.ok) throw new Error('Falha no envio');
-
-        textInput.value = '';
-        if (feedbackEl) {
-          feedbackEl.className = 'form-feedback is-success';
-          feedbackEl.innerHTML =
-            '<i class="fa-solid fa-circle-check" aria-hidden="true"></i> <strong>Recebemos sua lembrança!</strong> Ela foi enviada para nossa equipe revisar e incluir no site de Sobral. Muito obrigado por fazer parte!';
-        }
-        showToast('Lembrança enviada com carinho!');
-      } catch (_) {
-        const mailBody = `Lugar: ${placeLabel}\nNome: ${name}\nIdade/Relação: ${age || '-'}\nContato: ${contact || '-'}\n\nLembrança:\n${text}`;
-        const mailtoHref = `mailto:${DESTINATION_EMAIL}?subject=${encodeURIComponent('Nova memória de Sobral — ' + placeLabel)}&body=${encodeURIComponent(mailBody)}`;
-        if (feedbackEl) {
-          feedbackEl.className = 'form-feedback is-offline';
-          feedbackEl.innerHTML =
-            `<i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Sua lembrança ficou guardada aqui no seu celular! Se o envio automático falhou (por exemplo, sem internet), <a href="${mailtoHref}">toque aqui para enviar direto por e-mail</a>.`;
-        }
-        showToast('Guardada aqui! Use o link para enviar por e-mail se estiver offline.');
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = originalBtnHtml;
-        }
+      if (feedbackEl) {
+        feedbackEl.className = 'form-feedback is-success';
+        feedbackEl.innerHTML =
+          `<i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <strong>Mensagem pronta!</strong> Abrindo seu WhatsApp para enviar sua lembrança. Se não abrir automaticamente, <a href="${waUrl}" target="_blank" rel="noopener">toque aqui para abrir no WhatsApp</a>.`;
       }
+
+      showToast('Abrindo o WhatsApp com sua mensagem pronta!');
+      window.open(waUrl, '_blank', 'noopener');
     });
   });
 

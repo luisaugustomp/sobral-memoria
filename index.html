@@ -202,7 +202,7 @@
           <p class="section-lead">Este é um projeto aberto para toda a população de Sobral. Cada praça participante recebe um banner com QR Code para que qualquer pessoa, pelo celular, conheça as memórias de quem viveu ali e compartilhe a sua própria história.</p>
           <ul class="community-points">
             <li><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i><span>Leitura simples no celular, mesmo sob o sol, com botão para aumentar o tamanho da letra sempre que precisar.</span></li>
-            <li><i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i><span>Qualquer sobralense pode preencher o formulário e enviar uma lembrança. Nossa equipe recebe por e-mail e atualiza o site com os novos relatos.</span></li>
+            <li><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Qualquer sobralense pode preencher o formulário abaixo e enviar sua lembrança direto no WhatsApp da equipe para entrar no site.</span></li>
             <li><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Cada lugar tem seu próprio link para você mandar no grupo da família e puxar conversa sobre a Sobral de antigamente.</span></li>
           </ul>
         </div>
@@ -301,8 +301,7 @@
           </div>
 
           <div>
-            <form class="memory-form" action="https://formsubmit.co/luisaugusto12345@hotmail.com" method="POST" data-memory-wall="sobral-geral" data-place-label="Sobral (Capa do site)">
-              <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+            <form class="memory-form" data-memory-wall="sobral-geral" data-place-label="Sobral (Capa do site)">
               <div class="field-row">
                 <div class="field-group">
                   <label for="nome-geral">Seu nome ou apelido</label>
@@ -317,19 +316,15 @@
                 <label for="lembranca-geral">Conta pra gente uma lembrança boa de Sobral</label>
                 <textarea id="lembranca-geral" name="lembranca" placeholder="Ex.: Eu adorava ir com meus pais ver as luzes na Praça da Sé ou tomar banho no Pintinho..." maxlength="800" required></textarea>
               </div>
-              <div class="field-group">
-                <label for="contato-geral">WhatsApp ou e-mail (opcional, se quiser mandar foto antiga)</label>
-                <input id="contato-geral" name="contato" type="text" placeholder="Ex.: (88) 99999-0000" maxlength="80" />
-              </div>
-              <p class="form-hint"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Ao enviar, sua lembrança vai direto para o e-mail da equipe do projeto para entrar nas próximas atualizações do site.</p>
+              <p class="form-hint"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Ao tocar abaixo, seu WhatsApp abre na hora com a mensagem prontinha para nossa equipe colocar no site. Se tiver foto antiga, já pode mandar lá também.</p>
               <div class="form-actions">
-                <button type="submit" class="btn btn-primary">
-                  <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
-                  Enviar minha memória
-                </button>
-                <button type="button" class="btn btn-whatsapp" data-whatsapp-share data-place-name="os lugares de memória de Sobral">
+                <button type="submit" class="btn btn-whatsapp">
                   <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-                  Convidar no Zap
+                  Enviar minha memória no Zap
+                </button>
+                <button type="button" class="btn btn-secondary" data-whatsapp-share data-place-name="os lugares de memória de Sobral">
+                  <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
+                  Convidar amigos
                 </button>
               </div>
               <div class="form-feedback" data-form-feedback role="status" aria-live="polite"></div>
