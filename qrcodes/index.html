@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Codes para os Banners nas Praças — Sobral, Lugar de Memória</title>
+  <meta name="description" content="Baixe os QR Codes em SVG vetorial ou PNG 1200px para os banners impressos em cada praça de Sobral." />
+  <link rel="icon" type="image/svg+xml" href="../media/logo-sobral-memoria.svg" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para os QR Codes</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <img class="brand-logo" src="../media/logo-sobral-memoria.svg" alt="" width="40" height="40" />
+        <span>
+          <span class="brand-name">Sobral, Lugar de Memória</span>
+          <span class="brand-city">Histórias da nossa gente</span>
+        </span>
+      </a>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="nav-principal">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i> Menu
+      </button>
+      <nav id="nav-principal" class="site-nav" data-site-nav aria-label="Navegação principal">
+        <a href="../index.html#lugares"><i class="fa-solid fa-map-pin" aria-hidden="true"></i> Lugares</a>
+        <a href="../index.html#vozes"><i class="fa-solid fa-comments" aria-hidden="true"></i> Quem conta</a>
+        <a href="../index.html#participar"><i class="fa-solid fa-heart" aria-hidden="true"></i> Participe</a>
+        <a href="index.html" aria-current="page"><i class="fa-solid fa-qrcode" aria-hidden="true"></i> QR Codes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="place-banner place-banner--estacao">
+      <div class="wrap place-banner-inner">
+        <p class="place-greeting">Pronto pra ir pras praças de Sobral</p>
+        <h1 class="place-title">QR Codes para os banners impressos</h1>
+        <p class="place-intro">Cada lugar tem seu próprio link e seu próprio QR Code em alta qualidade (SVG vetorial para gráfica e PNG 1200×1200 px), com correção de erro nível Q (25%) pra ler bem mesmo sob sol forte.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <form class="qr-config-bar" id="qr-config-form" onsubmit="return false;">
+          <div>
+            <label for="base-url-input">Endereço onde o site está publicado</label>
+            <input type="url" id="base-url-input" value="https://luisaugustomp.github.io/sobral-memoria" placeholder="https://luisaugustomp.github.io/sobral-memoria" />
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" id="btn-update-qr"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Atualizar códigos</button>
+            <a class="btn btn-soft" href="../media/logo-sobral-memoria.svg" download="logo-sobral-memoria.svg"><i class="fa-solid fa-download" aria-hidden="true"></i> Logo do projeto (SVG)</a>
+            <button type="button" class="btn btn-secondary" onclick="window.print()"><i class="fa-solid fa-print" aria-hidden="true"></i> Imprimir folha</button>
+          </div>
+        </form>
+
+        <div class="qr-grid" id="qr-grid" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img class="brand-logo brand-logo--sm" src="../media/logo-sobral-memoria.svg" alt="" width="28" height="28" />
+            <p class="footer-title">Dica rápida antes de mandar pra gráfica</p>
+          </div>
+          <p class="footer-desc">Deixe sempre a bordinha branca em volta do QR Code, use lona fosca (sem brilho pra não refletir o sol de Sobral), imprima com pelo menos 10 × 10 cm e teste com a câmera do celular antes de rodar todos os banners.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="../index.html">Voltar à página inicial</a></li>
+          <li><a href="../index.html#lugares">Ver todos os lugares</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-flf">
+        <img class="footer-flf-logo" src="../media/logo-flf.png" alt="Faculdade Luciano Feijão" loading="lazy" width="600" height="229" />
+        <p class="footer-flf-text">Projeto desenvolvido por estudantes para a <strong>Extensão de Arquitetura e Urbanismo da Faculdade Luciano Feijão</strong> (Tópico Interdisciplinar de Extensão 2 · Sobral, CE).</p>
+      </div>
+
+      <div class="footer-bottom">
+        <span>De sobralense pra sobralense · Sobral, CE</span>
+        <span>Extensão de Arquitetura e Urbanismo · FLF</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script src="../js/qrcode.js"></script>
+  <script>
+    (function () {
+      const PLACES = [
+        { id: 'patrocinio', code: 'Praça 01', name: 'Praça do Patrocínio', teller: 'Dona Maria de Lourdes, 81 anos', path: 'lugares/praca-do-patrocinio/' },
+        { id: 'abrigo', code: 'Praça 02', name: 'Praça Quirino Rodrigues (Abrigo)', teller: 'Seu Júlio, 62 anos', path: 'lugares/praca-quirino-rodrigues/' },
+        { id: 'arco', code: 'Lugar 03', name: 'Boulevard do Arco & Beco do Cotovelo', teller: 'Seu Luiz (64) & Dona Socorro (57)', path: 'lugares/boulevard-do-arco/' },
+        { id: 'rio', code: 'Lugar 04', name: 'Rio Acaraú & As Prainhas', teller: 'Morador da Rua do Patu, 62 anos', path: 'lugares/rio-acarau/' },
+        { id: 'cinema', code: 'Lugar 05', name: 'Cine Alvorada & Cine Rangel', teller: 'Morador da Rua do Patu, Seu Luiz & Dona Socorro', path: 'lugares/cine-alvorada/' },
+        { id: 'se', code: 'Praça 06', name: 'Praça da Sé & Centro Histórico', teller: 'Morador da Rua do Patu, 62 anos', path: 'lugares/praca-da-se/' },
+        { id: 'capa', code: 'Geral', name: 'Capa — Todos os Lugares', teller: 'Página inicial do projeto', path: '' }
+      ];
+
+      const input = document.getElementById('base-url-input');
+      const grid = document.getElementById('qr-grid');
+      const updateBtn = document.getElementById('btn-update-qr');
+
+      if (window.location.protocol.startsWith('http') && !window.location.hostname.match(/^(localhost|127\.0\.0\.1)$/)) {
+        const autoBase = window.location.href.replace(/\/qrcodes\/?(index\.html)?(#.*)?$/, '');
+        if (autoBase) input.value = autoBase;
+      }
+
+      function normalizeBase(raw) {
+        return raw.trim().replace(/\/+$/, '');
+      }
+
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function downloadPngFromSvg(svgString, filename) {
+        const size = 1200;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const img = new Image();
+        const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(svgBlob);
+        img.onload = function () {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, size, size);
+          ctx.drawImage(img, 0, 0, size, size);
+          URL.revokeObjectURL(url);
+          canvas.toBlob((pngBlob) => {
+            if (pngBlob) downloadBlob(pngBlob, filename);
+          }, 'image/png');
+        };
+        img.src = url;
+      }
+
+      function renderAll() {
+        const base = normalizeBase(input.value || 'https://luisaugustomp.github.io/sobral-memoria');
+        grid.innerHTML = '';
+
+        PLACES.forEach((place) => {
+          const fullUrl = place.path ? `${base}/${place.path}` : `${base}/`;
+          const svg = window.SobralQR.toSvg(fullUrl, { border: 4, darkColor: '#0C384A', lightColor: '#FFFFFF', ecl: 2 });
+          const relHref = place.path ? `../${place.path}index.html` : '../index.html';
+          const fileSlug = `qrcode-sobral-${place.id}`;
+
+          const card = document.createElement('article');
+          card.className = 'qr-card';
+          card.id = place.id;
+          card.innerHTML = `
+            <div class="qr-card-head">
+              <h2>${place.name}</h2>
+              <span class="qr-code-badge">${place.code}</span>
+            </div>
+            <p class="qr-card-teller">${place.teller}</p>
+            <div class="qr-svg-wrap">${svg}</div>
+            <div class="qr-url-preview">${fullUrl}</div>
+            <div class="qr-card-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-dl-svg><i class="fa-solid fa-download" aria-hidden="true"></i> SVG</button>
+              <button type="button" class="btn btn-ocean btn-sm" data-dl-png><i class="fa-solid fa-image" aria-hidden="true"></i> PNG</button>
+              <button type="button" class="btn btn-soft btn-sm" data-copy-link><i class="fa-solid fa-link" aria-hidden="true"></i> Copiar</button>
+              <a class="btn btn-secondary btn-sm" href="${relHref}">Abrir</a>
+            </div>
+          `;
+
+          card.querySelector('[data-dl-svg]').addEventListener('click', () => {
+            downloadBlob(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }), `${fileSlug}.svg`);
+            window.sobralToast(`SVG baixado: ${fileSlug}.svg`);
+          });
+
+          card.querySelector('[data-dl-png]').addEventListener('click', () => {
+            downloadPngFromSvg(svg, `${fileSlug}.png`);
+            window.sobralToast(`PNG 1200px baixado: ${fileSlug}.png`);
+          });
+
+          card.querySelector('[data-copy-link]').addEventListener('click', async () => {
+            try {
+              await navigator.clipboard.writeText(fullUrl);
+              window.sobralToast('Link copiado!');
+            } catch (_) {
+              window.sobralToast('Selecione o endereço exibido acima para copiar.');
+            }
+          });
+
+          grid.appendChild(card);
+        });
+      }
+
+      updateBtn.addEventListener('click', () => {
+        renderAll();
+        window.sobralToast('QR Codes atualizados!');
+      });
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          renderAll();
+          window.sobralToast('QR Codes atualizados!');
+        }
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
