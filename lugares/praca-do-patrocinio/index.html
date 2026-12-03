@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-root-prefix="../../">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,8 +8,10 @@
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Praça do Patrocínio | Sobral, Lugar de Memória" />
   <meta property="og:description" content="“A praça era viva demais, com quiosques, quadrilhas e novenas.” Venha ouvir Dona Maria de Lourdes, 81 anos." />
-  <meta property="og:image" content="../../media/praca-do-patrocinio.webp" />
-  <link rel="icon" type="image/svg+xml" href="../../media/logo-sobral-memoria.svg" />
+  <meta property="og:image" content="https://luisaugustomp.github.io/sobral-memoria/media/praca-do-patrocinio.webp" />
+  <link rel="icon" type="image/png" href="../../media/logo-sobral-memoria.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="../../css/styles.css" />
 </head>
@@ -21,7 +23,7 @@
     <div class="wrap place-topbar-inner">
       <a class="back-link" href="../../index.html">
         <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-        <img class="brand-logo brand-logo--sm" src="../../media/logo-sobral-memoria.svg" alt="" width="28" height="28" />
+        <img class="brand-logo brand-logo--sm" src="../../media/logo-sobral-memoria.webp" alt="" width="36" height="36" />
         Sobral Memória
       </a>
       <div class="topbar-tools">
@@ -98,11 +100,12 @@
           </div>
 
           <div class="empathy-bar">
-            <button type="button" class="empathy-btn" data-empathy-key="patrocinio" aria-pressed="false">
+            <button type="button" class="empathy-btn" data-empathy-key="praca-do-patrocinio" aria-pressed="false">
               <i class="fa-solid fa-heart" aria-hidden="true"></i>
               <span data-empathy-label>Eu também lembro disso</span>
+              <span class="empathy-count" data-empathy-count>0</span>
             </button>
-            <span class="empathy-hint">Essa fala tocou você? Marque aqui ou conte sua lembrança logo abaixo.</span>
+            <span class="empathy-hint">Essa fala tocou você? Marque aqui ou converse com outros moradores logo abaixo.</span>
           </div>
         </article>
 
@@ -148,43 +151,74 @@
       </div>
     </section>
 
-    <!-- Participação popular da praça -->
-    <section class="band band-estacao" id="participar" aria-labelledby="titulo-mural">
+    <!-- Comentários e memórias da comunidade sobre a Praça do Patrocínio -->
+    <section class="band band-estacao" id="participar" aria-labelledby="titulo-mural" data-community-wall data-community-scope="place" data-place-slug="praca-do-patrocinio">
       <div class="wrap">
         <div class="participate-box" data-reveal>
           <div>
             <figure class="hero-illustration" style="margin-bottom: 14px;">
               <div class="illustration-card">
-                <img src="../../media/ilustracao-memorias-sobral.webp" alt="Ilustração de bandeirinhas de São João, dominó, café e ondas do Rio Acaraú" loading="lazy" width="1100" height="825" />
+                <img src="../../media/ilustracao-memorias-sobral.webp" alt="Ilustração em nanquim e aquarela de bandeirinhas de São João, dominó, café e ondas do Rio Acaraú" loading="lazy" width="1100" height="825" />
               </div>
             </figure>
             <p class="hand-note">Agora é a sua vez!</p>
             <h2 class="section-title" id="titulo-mural" style="margin-top: 4px;">E você, o que lembra da Praça do Patrocínio?</h2>
-            <p class="section-lead">Você já brincou aqui, veio pra alguma novena ou tem alguém da família que morava por perto? Envie sua lembrança pra nossa equipe colocar no site!</p>
+            <p class="section-lead">Você já brincou aqui, veio pra alguma novena ou tem alguém da família que morava por perto? Compartilhe sua lembrança e converse com outros sobralenses logo abaixo.</p>
           </div>
           <div>
-            <form class="memory-form" data-memory-wall="praca-do-patrocinio" data-place-label="Praça do Patrocínio">
+            <form class="memory-form" data-memory-form>
               <div class="field-row">
                 <div class="field-group">
                   <label for="nome-patrocinio">Seu nome ou apelido</label>
-                  <input id="nome-patrocinio" name="nome" type="text" placeholder="Ex.: Maria Clara, Seu Raimundo..." maxlength="60" required />
+                  <input id="nome-patrocinio" name="nome" type="text" placeholder="Ex.: Maria Clara, Seu Raimundo..." maxlength="80" required />
                 </div>
                 <div class="field-group">
                   <label for="idade-patrocinio">Idade ou relação (opcional)</label>
-                  <input id="idade-patrocinio" name="idade" type="text" placeholder="Ex.: 72 anos · Vizinho" maxlength="60" />
+                  <input id="idade-patrocinio" name="idade" type="text" placeholder="Ex.: 72 anos · Vizinho" maxlength="80" />
                 </div>
               </div>
               <div class="field-group">
-                <label for="texto-patrocinio">Sua lembrança deste lugar</label>
-                <textarea id="texto-patrocinio" name="lembranca" placeholder="Conta pra gente o que esse lugar representa pra você..." maxlength="800" required></textarea>
+                <label for="epoca-patrocinio">De qual época é essa lembrança? (opcional)</label>
+                <select id="epoca-patrocinio" name="epoca">
+                  <option value="">Qualquer época</option>
+                  <option value="Anos 50–60">Anos 50–60</option>
+                  <option value="Anos 70">Anos 70</option>
+                  <option value="Anos 80">Anos 80</option>
+                  <option value="Anos 90">Anos 90</option>
+                  <option value="Anos 2000">Anos 2000</option>
+                  <option value="Dias de hoje">Dias de hoje</option>
+                </select>
               </div>
-              <p class="form-hint"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Ao tocar abaixo, seu WhatsApp abre na hora com a mensagem prontinha para nossa equipe colocar no site. Se tiver foto antiga, já pode mandar lá também.</p>
+              <div class="field-group">
+                <label for="texto-patrocinio">Sua lembrança deste lugar</label>
+                <textarea id="texto-patrocinio" name="lembranca" placeholder="Conta pra gente o que esse lugar representa pra você..." maxlength="1200" required></textarea>
+              </div>
               <div class="form-actions">
-                <button type="submit" class="btn btn-whatsapp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Enviar no WhatsApp</button>
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Publicar memória</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-whatsapp-photo="Praça do Patrocínio"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Enviar foto antiga no Zap</button>
               </div>
               <div class="form-feedback" data-form-feedback role="status" aria-live="polite"></div>
             </form>
-            <div class="visitor-memories-list" data-memory-list="praca-do-patrocinio" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="community-wall-board" id="comentarios">
+          <div class="wall-board-head">
+            <div>
+              <h3 class="wall-board-title">Conversa sobre a Praça do Patrocínio</h3>
+              <p class="wall-board-sub" data-memories-count>Carregando memórias...</p>
+            </div>
+            <div class="wall-controls">
+              <select class="wall-sort" data-memories-sort aria-label="Ordenar memórias">
+                <option value="recent">Mais recentes</option>
+                <option value="likes">Mais curtidas</option>
+              </select>
+              <a class="btn btn-secondary btn-sm" href="../../index.html#mural-comunidade">Ver mural de toda Sobral</a>
+            </div>
+          </div>
+          <div class="memories-feed" data-memories-feed aria-live="polite"></div>
+          <div class="wall-more-wrap">
+            <button type="button" class="btn btn-secondary" data-memories-more hidden>Ver mais memórias</button>
           </div>
         </div>
       </div>
@@ -203,15 +237,15 @@
           <a class="mini-place" href="../praca-quirino-rodrigues/index.html">
             <div class="mini-place-img"><img src="../../media/praca-quirino-rodrigues.webp" alt="Idosos jogando à mesa na Praça Quirino Rodrigues" loading="lazy" /></div>
             <div class="mini-place-body">
-              <h3>Praça Quirino Rodrigues</h3>
+              <h3>Praça do Abrigo (Quirino Rodrigues)</h3>
               <p>Seu Júlio, 62 anos · Jogos de fim de tarde e a antiga quadra</p>
             </div>
           </a>
-          <a class="mini-place" href="../boulevard-do-arco/index.html">
-            <div class="mini-place-img"><img src="../../media/boulevard-do-arco.webp" alt="Arco de Nossa Senhora de Fátima na Boulevard do Arco" loading="lazy" /></div>
+          <a class="mini-place" href="../coluna-da-hora/index.html">
+            <div class="mini-place-img"><img src="../../media/coluna-da-hora.webp" alt="Praça da Coluna da Hora em Sobral" loading="lazy" /></div>
             <div class="mini-place-body">
-              <h3>Boulevard do Arco &amp; Beco</h3>
-              <p>Seu Luiz e Dona Socorro · Quinta sem Lei e fotos antigas</p>
+              <h3>Coluna da Hora, Beco &amp; Santana</h3>
+              <p>Quinta sem Lei no Beco do Cotovelo e fachada do Colégio Santana</p>
             </div>
           </a>
           <a class="mini-place" href="../praca-da-se/index.html">
@@ -231,7 +265,7 @@
       <div class="footer-grid">
         <div>
           <div class="footer-brand">
-            <img class="brand-logo brand-logo--sm" src="../../media/logo-sobral-memoria.svg" alt="" width="28" height="28" />
+            <img class="brand-logo brand-logo--sm" src="../../media/logo-sobral-memoria.webp" alt="" width="36" height="36" />
             <p class="footer-title">Sobral, Lugar de Memória</p>
           </div>
           <p class="footer-desc">Um espaço aberto para acolher, guardar e celebrar as memórias do povo sobralense em cada praça, esquina e cantinho da cidade.</p>
@@ -239,7 +273,6 @@
         <ul class="footer-links">
           <li><a href="../../index.html">Voltar ao início</a></li>
           <li><a href="../../index.html#lugares">Todos os lugares</a></li>
-          <li><a href="../../qrcodes/index.html">QR Codes dos banners</a></li>
         </ul>
       </div>
 
@@ -263,6 +296,7 @@
     <button type="button" class="dock-item dock-item--zap" data-whatsapp-share data-place-name="a Praça do Patrocínio"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Mandar Zap</span></button>
   </nav>
 
+  <script src="../../js/supabase-config.js"></script>
   <script src="../../js/site.js"></script>
 </body>
 </html>

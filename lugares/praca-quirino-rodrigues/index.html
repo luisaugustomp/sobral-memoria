@@ -1,15 +1,17 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-root-prefix="../../">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Praça Quirino Rodrigues (Praça do Abrigo) | Sobral, Lugar de Memória</title>
-  <meta name="description" content="Seu Júlio (62 anos) conta como é o fim de tarde na Praça Quirino Rodrigues (Praça do Abrigo), os jogos com os amigos e a saudade da antiga quadra." />
+  <title>Praça do Abrigo (Praça Quirino Rodrigues) | Sobral, Lugar de Memória</title>
+  <meta name="description" content="Seu Júlio (62 anos) conta como é o fim de tarde na Praça do Abrigo (Praça Quirino Rodrigues), os jogos com os amigos e a saudade da antiga quadra." />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="Praça Quirino Rodrigues | Sobral, Lugar de Memória" />
+  <meta property="og:title" content="Praça do Abrigo (Praça Quirino Rodrigues) | Sobral, Lugar de Memória" />
   <meta property="og:description" content="“Tinha uma quadra de esportes aqui que era o coração da praça.” Leia a conversa com Seu Júlio, 62 anos." />
-  <meta property="og:image" content="../../media/praca-quirino-rodrigues.webp" />
-  <link rel="icon" type="image/svg+xml" href="../../media/logo-sobral-memoria.svg" />
+  <meta property="og:image" content="https://luisaugustomp.github.io/sobral-memoria/media/praca-quirino-rodrigues.webp" />
+  <link rel="icon" type="image/png" href="../../media/logo-sobral-memoria.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="../../css/styles.css" />
 </head>
@@ -21,7 +23,7 @@
     <div class="wrap place-topbar-inner">
       <a class="back-link" href="../../index.html">
         <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-        <img class="brand-logo brand-logo--sm" src="../../media/logo-sobral-memoria.svg" alt="" width="28" height="28" />
+        <img class="brand-logo brand-logo--sm" src="../../media/logo-sobral-memoria.webp" alt="" width="36" height="36" />
         Sobral Memória
       </a>
       <div class="topbar-tools">
@@ -41,8 +43,8 @@
     <section class="place-banner place-banner--praca">
       <div class="wrap place-banner-inner hero-stagger">
         <p class="place-greeting">Puxe uma cadeira na Praça do Abrigo</p>
-        <h1 class="place-title">Praça Quirino Rodrigues</h1>
-        <p class="place-intro">Conhecida em toda Sobral como Praça do Abrigo ou Praça do Farias Brito, é ponto de jogos de mesa no fim da tarde, cheirinho de churros e encontro em frente à Capelinha das Graças.</p>
+        <h1 class="place-title">Praça do Abrigo <span class="place-title-sub">(Praça Quirino Rodrigues)</span></h1>
+        <p class="place-intro">Popularmente conhecida em toda Sobral como Praça do Abrigo, a Praça Quirino Rodrigues é ponto de jogos de mesa no fim da tarde, cheirinho de churros e encontro em frente à Capelinha das Graças.</p>
         <div class="place-meta-pills">
           <span class="place-meta-pill"><i class="fa-solid fa-comments" aria-hidden="true"></i> Contada por Seu Júlio, 62 anos</span>
           <span class="place-meta-pill"><i class="fa-solid fa-chess-board" aria-hidden="true"></i> Frequentador há quase 9 anos</span>
@@ -90,9 +92,10 @@
           </div>
 
           <div class="empathy-bar">
-            <button type="button" class="empathy-btn" data-empathy-key="abrigo" aria-pressed="false">
+            <button type="button" class="empathy-btn" data-empathy-key="praca-quirino-rodrigues" aria-pressed="false">
               <i class="fa-solid fa-heart" aria-hidden="true"></i>
               <span data-empathy-label>Eu também lembro disso</span>
+              <span class="empathy-count" data-empathy-count>0</span>
             </button>
             <span class="empathy-hint">Você também jogou bola na antiga quadra ou frequenta a Praça do Abrigo?</span>
           </div>
@@ -108,9 +111,19 @@
               <li>Antiga quadra</li>
               <li>Churros &amp; sorvete</li>
               <li>Capelinha das Graças</li>
-              <li>Todas as idades</li>
+              <li>Colégio Sobralense</li>
             </ul>
           </div>
+
+          <figure class="photo-card">
+            <div class="photo-trigger photo-trigger--frame" data-lightbox-src="../../media/colegio-sobralense.webp" data-lightbox-alt="Fachada histórica do antigo Colégio Sobralense, atual Farias Brito Sobralense, em Sobral" data-lightbox-caption="Antigo Colégio Sobralense, atual Farias Brito Sobralense, bem no entorno da Praça do Abrigo.">
+              <img src="../../media/colegio-sobralense.webp" alt="Fachada do antigo Colégio Sobralense, atual Farias Brito Sobralense" loading="lazy" width="1000" height="1500" style="object-position: center 62%;" />
+            </div>
+            <figcaption>
+              <span>Antigo Colégio Sobralense (atual Farias Brito Sobralense)</span>
+              <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></span>
+            </figcaption>
+          </figure>
 
           <div class="zap-box">
             <h2>Mande essa história no Zap!</h2>
@@ -130,42 +143,73 @@
       </div>
     </section>
 
-    <section class="band band-estacao" id="participar" aria-labelledby="titulo-mural">
+    <section class="band band-estacao" id="participar" aria-labelledby="titulo-mural" data-community-wall data-community-scope="place" data-place-slug="praca-quirino-rodrigues">
       <div class="wrap">
         <div class="participate-box" data-reveal>
           <div>
             <figure class="hero-illustration" style="margin-bottom: 14px;">
               <div class="illustration-card">
-                <img src="../../media/ilustracao-memorias-sobral.webp" alt="Ilustração de bandeirinhas de São João, dominó, café e ondas do Rio Acaraú" loading="lazy" width="1100" height="825" />
+                <img src="../../media/ilustracao-memorias-sobral.webp" alt="Ilustração em nanquim e aquarela de bandeirinhas de São João, dominó, café e ondas do Rio Acaraú" loading="lazy" width="1100" height="825" />
               </div>
             </figure>
             <p class="hand-note">Agora é a sua vez!</p>
             <h2 class="section-title" id="titulo-mural" style="margin-top: 4px;">E você, tem alguma história na Praça do Abrigo?</h2>
-            <p class="section-lead">Já jogou na antiga quadra, comeu churros por aqui ou trouxe a família pra passear? Envie sua lembrança pra nossa equipe publicar aqui!</p>
+            <p class="section-lead">Já jogou na antiga quadra, comeu churros por aqui ou trouxe a família pra passear? Compartilhe sua lembrança e converse com outros sobralenses logo abaixo.</p>
           </div>
           <div>
-            <form class="memory-form" data-memory-wall="praca-quirino" data-place-label="Praça Quirino Rodrigues (Praça do Abrigo)">
+            <form class="memory-form" data-memory-form>
               <div class="field-row">
                 <div class="field-group">
                   <label for="nome-abrigo">Seu nome ou apelido</label>
-                  <input id="nome-abrigo" name="nome" type="text" placeholder="Ex.: Lucas, Dona Antônia..." maxlength="60" required />
+                  <input id="nome-abrigo" name="nome" type="text" placeholder="Ex.: Lucas, Dona Antônia..." maxlength="80" required />
                 </div>
                 <div class="field-group">
                   <label for="idade-abrigo">Idade ou relação (opcional)</label>
-                  <input id="idade-abrigo" name="idade" type="text" placeholder="Ex.: Frequentador da praça" maxlength="60" />
+                  <input id="idade-abrigo" name="idade" type="text" placeholder="Ex.: Frequentador da praça" maxlength="80" />
                 </div>
               </div>
               <div class="field-group">
-                <label for="texto-abrigo">Sua lembrança deste lugar</label>
-                <textarea id="texto-abrigo" name="lembranca" placeholder="Escreva aqui o que você mais gosta ou sente falta dessa praça..." maxlength="800" required></textarea>
+                <label for="epoca-abrigo">De qual época é essa lembrança? (opcional)</label>
+                <select id="epoca-abrigo" name="epoca">
+                  <option value="">Qualquer época</option>
+                  <option value="Anos 50–60">Anos 50–60</option>
+                  <option value="Anos 70">Anos 70</option>
+                  <option value="Anos 80">Anos 80</option>
+                  <option value="Anos 90">Anos 90</option>
+                  <option value="Anos 2000">Anos 2000</option>
+                  <option value="Dias de hoje">Dias de hoje</option>
+                </select>
               </div>
-              <p class="form-hint"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Ao tocar abaixo, seu WhatsApp abre na hora com a mensagem prontinha para nossa equipe colocar no site. Se tiver foto antiga, já pode mandar lá também.</p>
+              <div class="field-group">
+                <label for="texto-abrigo">Sua lembrança deste lugar</label>
+                <textarea id="texto-abrigo" name="lembranca" placeholder="Escreva aqui o que você mais gosta ou sente falta dessa praça..." maxlength="1200" required></textarea>
+              </div>
               <div class="form-actions">
-                <button type="submit" class="btn btn-whatsapp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Enviar no WhatsApp</button>
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Publicar memória</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-whatsapp-photo="Praça Quirino Rodrigues (Abrigo)"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Enviar foto antiga no Zap</button>
               </div>
               <div class="form-feedback" data-form-feedback role="status" aria-live="polite"></div>
             </form>
-            <div class="visitor-memories-list" data-memory-list="praca-quirino" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="community-wall-board" id="comentarios">
+          <div class="wall-board-head">
+            <div>
+              <h3 class="wall-board-title">Conversa sobre a Praça Quirino Rodrigues</h3>
+              <p class="wall-board-sub" data-memories-count>Carregando memórias...</p>
+            </div>
+            <div class="wall-controls">
+              <select class="wall-sort" data-memories-sort aria-label="Ordenar memórias">
+                <option value="recent">Mais recentes</option>
+                <option value="likes">Mais curtidas</option>
+              </select>
+              <a class="btn btn-secondary btn-sm" href="../../index.html#mural-comunidade">Ver mural de toda Sobral</a>
+            </div>
+          </div>
+          <div class="memories-feed" data-memories-feed aria-live="polite"></div>
+          <div class="wall-more-wrap">
+            <button type="button" class="btn btn-secondary" data-memories-more hidden>Ver mais memórias</button>
           </div>
         </div>
       </div>
@@ -191,8 +235,8 @@
           <a class="mini-place" href="../boulevard-do-arco/index.html">
             <div class="mini-place-img"><img src="../../media/boulevard-do-arco.webp" alt="Arco de Nossa Senhora de Fátima" loading="lazy" /></div>
             <div class="mini-place-body">
-              <h3>Boulevard do Arco &amp; Beco</h3>
-              <p>Seu Luiz e Dona Socorro · Quinta sem Lei e o antigo posto</p>
+              <h3>Boulevard do Arco</h3>
+              <p>Seu Luiz e Dona Socorro · O antigo posto e o Coração de Jesus</p>
             </div>
           </a>
           <a class="mini-place" href="../rio-acarau/index.html">
@@ -212,7 +256,7 @@
       <div class="footer-grid">
         <div>
           <div class="footer-brand">
-            <img class="brand-logo brand-logo--sm" src="../../media/logo-sobral-memoria.svg" alt="" width="28" height="28" />
+            <img class="brand-logo brand-logo--sm" src="../../media/logo-sobral-memoria.webp" alt="" width="36" height="36" />
             <p class="footer-title">Sobral, Lugar de Memória</p>
           </div>
           <p class="footer-desc">Um espaço aberto para acolher, guardar e celebrar as memórias do povo sobralense em cada praça, esquina e cantinho da cidade.</p>
@@ -220,7 +264,6 @@
         <ul class="footer-links">
           <li><a href="../../index.html">Voltar ao início</a></li>
           <li><a href="../../index.html#lugares">Todos os lugares</a></li>
-          <li><a href="../../qrcodes/index.html">QR Codes dos banners</a></li>
         </ul>
       </div>
 
@@ -243,6 +286,7 @@
     <button type="button" class="dock-item dock-item--zap" data-whatsapp-share data-place-name="a Praça Quirino Rodrigues (Praça do Abrigo)"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Mandar Zap</span></button>
   </nav>
 
+  <script src="../../js/supabase-config.js"></script>
   <script src="../../js/site.js"></script>
 </body>
 </html>

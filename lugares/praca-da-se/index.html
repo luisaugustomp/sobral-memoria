@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-root-prefix="../../">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,8 +8,10 @@
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Praça da Sé &amp; Centro Histórico | Sobral, Lugar de Memória" />
   <meta property="og:description" content="Missas de domingo na Sé, parques de diversões perto da Prefeitura, namoro inesquecível e clubes populares de Sobral." />
-  <meta property="og:image" content="../../media/praca-da-se.webp" />
-  <link rel="icon" type="image/svg+xml" href="../../media/logo-sobral-memoria.svg" />
+  <meta property="og:image" content="https://luisaugustomp.github.io/sobral-memoria/media/praca-da-se.webp" />
+  <link rel="icon" type="image/png" href="../../media/logo-sobral-memoria.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="../../css/styles.css" />
 </head>
@@ -21,7 +23,7 @@
     <div class="wrap place-topbar-inner">
       <a class="back-link" href="../../index.html">
         <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-        <img class="brand-logo brand-logo--sm" src="../../media/logo-sobral-memoria.svg" alt="" width="28" height="28" />
+        <img class="brand-logo brand-logo--sm" src="../../media/logo-sobral-memoria.webp" alt="" width="36" height="36" />
         Sobral Memória
       </a>
       <div class="topbar-tools">
@@ -139,9 +141,10 @@
           </div>
 
           <div class="empathy-bar">
-            <button type="button" class="empathy-btn" data-empathy-key="se" aria-pressed="false">
+            <button type="button" class="empathy-btn" data-empathy-key="praca-da-se" aria-pressed="false">
               <i class="fa-solid fa-heart" aria-hidden="true"></i>
               <span data-empathy-label>Eu também lembro disso</span>
+              <span class="empathy-count" data-empathy-count>0</span>
             </button>
             <span class="empathy-hint">Você também lembra dos parques perto da Prefeitura ou do Clube dos 20?</span>
           </div>
@@ -188,42 +191,73 @@
       </div>
     </section>
 
-    <section class="band band-estacao" id="participar" aria-labelledby="titulo-mural">
+    <section class="band band-estacao" id="participar" aria-labelledby="titulo-mural" data-community-wall data-community-scope="place" data-place-slug="praca-da-se">
       <div class="wrap">
         <div class="participate-box" data-reveal>
           <div>
             <figure class="hero-illustration" style="margin-bottom: 14px;">
               <div class="illustration-card">
-                <img src="../../media/ilustracao-calcada.webp" alt="Ilustração de sobralenses conversando em cadeiras na calçada" loading="lazy" width="1200" height="900" />
+                <img src="../../media/ilustracao-calcada.webp" alt="Ilustração em nanquim e aquarela de sobralenses conversando em cadeiras na calçada" loading="lazy" width="1200" height="900" />
               </div>
             </figure>
             <p class="hand-note">Agora é a sua vez!</p>
             <h2 class="section-title" id="titulo-mural" style="margin-top: 4px;">Qual lembrança você guarda da Sé ou do Centro?</h2>
-            <p class="section-lead">Se você guarda alguma história de missa de domingo, parque de diversões, baile de clube ou encontro com amigos pelo centro, envie para nossa equipe publicar aqui.</p>
+            <p class="section-lead">Se você guarda alguma história de missa de domingo, parque de diversões, baile de clube ou encontro com amigos pelo centro, compartilhe e converse com outros sobralenses logo abaixo.</p>
           </div>
           <div>
-            <form class="memory-form" data-memory-wall="praca-da-se" data-place-label="Praça da Sé & Centro Histórico">
+            <form class="memory-form" data-memory-form>
               <div class="field-row">
                 <div class="field-group">
                   <label for="nome-se">Seu nome ou apelido</label>
-                  <input id="nome-se" name="nome" type="text" placeholder="Ex.: Dona Conceição, Carlos..." maxlength="60" required />
+                  <input id="nome-se" name="nome" type="text" placeholder="Ex.: Dona Conceição, Carlos..." maxlength="80" required />
                 </div>
                 <div class="field-group">
                   <label for="idade-se">Idade ou bairro (opcional)</label>
-                  <input id="idade-se" name="idade" type="text" placeholder="Ex.: 64 anos · Centro" maxlength="60" />
+                  <input id="idade-se" name="idade" type="text" placeholder="Ex.: 64 anos · Centro" maxlength="80" />
                 </div>
               </div>
               <div class="field-group">
-                <label for="texto-se">Sua lembrança deste lugar</label>
-                <textarea id="texto-se" name="lembranca" placeholder="Conta pra gente o que você viveu por aqui..." maxlength="800" required></textarea>
+                <label for="epoca-se">De qual época é essa lembrança? (opcional)</label>
+                <select id="epoca-se" name="epoca">
+                  <option value="">Qualquer época</option>
+                  <option value="Anos 50–60">Anos 50–60</option>
+                  <option value="Anos 70">Anos 70</option>
+                  <option value="Anos 80">Anos 80</option>
+                  <option value="Anos 90">Anos 90</option>
+                  <option value="Anos 2000">Anos 2000</option>
+                  <option value="Dias de hoje">Dias de hoje</option>
+                </select>
               </div>
-              <p class="form-hint"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Ao tocar abaixo, seu WhatsApp abre na hora com a mensagem prontinha para nossa equipe colocar no site. Se tiver foto antiga, já pode mandar lá também.</p>
+              <div class="field-group">
+                <label for="texto-se">Sua lembrança deste lugar</label>
+                <textarea id="texto-se" name="lembranca" placeholder="Conta pra gente o que você viveu por aqui..." maxlength="1200" required></textarea>
+              </div>
               <div class="form-actions">
-                <button type="submit" class="btn btn-whatsapp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Enviar no WhatsApp</button>
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Publicar memória</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-whatsapp-photo="Praça da Sé &amp; Centro Histórico"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Enviar foto antiga no Zap</button>
               </div>
               <div class="form-feedback" data-form-feedback role="status" aria-live="polite"></div>
             </form>
-            <div class="visitor-memories-list" data-memory-list="praca-da-se" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="community-wall-board" id="comentarios">
+          <div class="wall-board-head">
+            <div>
+              <h3 class="wall-board-title">Conversa sobre a Praça da Sé &amp; Centro</h3>
+              <p class="wall-board-sub" data-memories-count>Carregando memórias...</p>
+            </div>
+            <div class="wall-controls">
+              <select class="wall-sort" data-memories-sort aria-label="Ordenar memórias">
+                <option value="recent">Mais recentes</option>
+                <option value="likes">Mais curtidas</option>
+              </select>
+              <a class="btn btn-secondary btn-sm" href="../../index.html#mural-comunidade">Ver mural de toda Sobral</a>
+            </div>
+          </div>
+          <div class="memories-feed" data-memories-feed aria-live="polite"></div>
+          <div class="wall-more-wrap">
+            <button type="button" class="btn btn-secondary" data-memories-more hidden>Ver mais memórias</button>
           </div>
         </div>
       </div>
@@ -270,7 +304,7 @@
       <div class="footer-grid">
         <div>
           <div class="footer-brand">
-            <img class="brand-logo brand-logo--sm" src="../../media/logo-sobral-memoria.svg" alt="" width="28" height="28" />
+            <img class="brand-logo brand-logo--sm" src="../../media/logo-sobral-memoria.webp" alt="" width="36" height="36" />
             <p class="footer-title">Sobral, Lugar de Memória</p>
           </div>
           <p class="footer-desc">Um espaço aberto para acolher, guardar e celebrar as memórias do povo sobralense em cada praça, esquina e cantinho da cidade.</p>
@@ -278,7 +312,6 @@
         <ul class="footer-links">
           <li><a href="../../index.html">Voltar ao início</a></li>
           <li><a href="../../index.html#lugares">Todos os lugares</a></li>
-          <li><a href="../../qrcodes/index.html">QR Codes dos banners</a></li>
         </ul>
       </div>
 
@@ -301,6 +334,7 @@
     <button type="button" class="dock-item dock-item--zap" data-whatsapp-share data-place-name="a Praça da Sé, os parques e clubes antigos de Sobral"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Mandar Zap</span></button>
   </nav>
 
+  <script src="../../js/supabase-config.js"></script>
   <script src="../../js/site.js"></script>
 </body>
 </html>

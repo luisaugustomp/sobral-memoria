@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-root-prefix="../">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Painel da Equipe | Sobral, Lugar de Memória</title>
+  <link rel="icon" type="image/png" href="../media/logo-sobral-memoria.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="admin-body">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <img class="brand-logo brand-logo--sm" src="../media/logo-sobral-memoria.webp" alt="" width="36" height="36" />
+        <span>
+          <span class="brand-name">Sobral, Lugar de Memória</span>
+          <span class="brand-city">Painel Administrativo</span>
+        </span>
+      </a>
+      <div class="admin-header-actions">
+        <a class="btn btn-secondary btn-sm" href="../index.html"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Ver site</a>
+        <button type="button" class="btn btn-soft btn-sm" id="btn-admin-refresh" hidden><i class="fa-solid fa-rotate" aria-hidden="true"></i> Atualizar</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-admin-logout" hidden><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <!-- TELA DE LOGIN -->
+    <section id="admin-login-view" class="wrap admin-login-wrap">
+      <div class="admin-login-card">
+        <div class="admin-login-head">
+          <img class="brand-logo" src="../media/logo-sobral-memoria.webp" alt="" width="56" height="56" />
+          <h1>Acesso da Equipe</h1>
+          <p>Entre para moderar memórias, responder moradores, acompanhar curtidas e gerenciar o site.</p>
+        </div>
+
+        <div id="admin-setup-box" class="admin-setup-box" hidden>
+          <p><strong><i class="fa-solid fa-plug" aria-hidden="true"></i> Falta conectar a Project URL do Supabase</strong></p>
+          <p>Cole abaixo a URL do seu projeto Supabase (ex.: <code>https://seu-projeto.supabase.co</code>) para testar agora, e salve também em <code>js/supabase-config.js</code> para todo mundo acessar online.</p>
+          <div class="admin-setup-row">
+            <input type="url" id="setup-supabase-url" placeholder="https://xxxxxxxxxxxx.supabase.co" />
+            <button type="button" class="btn btn-ocean btn-sm" id="btn-save-supabase-url">Salvar URL local</button>
+          </div>
+        </div>
+
+        <form id="admin-login-form" class="memory-form">
+          <div class="field-group">
+            <label for="admin-user">Usuário</label>
+            <input id="admin-user" name="username" type="text" autocomplete="username" placeholder="luisaugusto" required />
+          </div>
+          <div class="field-group">
+            <label for="admin-pass">Senha</label>
+            <input id="admin-pass" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required />
+          </div>
+          <label class="admin-checkbox">
+            <input type="checkbox" id="admin-remember" checked />
+            <span>Manter conectado neste navegador (até 7 dias)</span>
+          </label>
+          <button type="submit" class="btn btn-primary" id="btn-login-submit" style="width: 100%;">
+            <i class="fa-solid fa-lock-open" aria-hidden="true"></i> Entrar no painel
+          </button>
+          <div class="form-feedback" id="admin-login-feedback" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="admin-dashboard-view" class="wrap admin-dashboard" hidden>
+      <div class="admin-welcome-row">
+        <div>
+          <p class="hand-note" style="font-size: 1.35rem;">Controle do projeto</p>
+          <h1 class="section-title" style="margin-top: 2px;">Olá, <span id="admin-username-label">luisaugusto</span></h1>
+        </div>
+        <div class="admin-export-quick">
+          <button type="button" class="btn btn-soft btn-sm" id="btn-export-csv"><i class="fa-solid fa-file-csv" aria-hidden="true"></i> Baixar CSV (Excel)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-export-json"><i class="fa-solid fa-file-code" aria-hidden="true"></i> Backup JSON</button>
+        </div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="admin-kpis">
+        <div class="admin-kpi">
+          <span class="admin-kpi-label"><i class="fa-solid fa-heart" aria-hidden="true"></i> “Eu também lembro”</span>
+          <strong class="admin-kpi-val" id="kpi-story-likes">0</strong>
+        </div>
+        <div class="admin-kpi">
+          <span class="admin-kpi-label"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Memórias publicadas</span>
+          <strong class="admin-kpi-val" id="kpi-approved">0</strong>
+        </div>
+        <div class="admin-kpi admin-kpi--alert" id="kpi-attention-card">
+          <span class="admin-kpi-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Pendentes / Denúncias</span>
+          <strong class="admin-kpi-val" id="kpi-attention">0</strong>
+        </div>
+        <div class="admin-kpi">
+          <span class="admin-kpi-label"><i class="fa-solid fa-comments" aria-hidden="true"></i> Respostas da comunidade</span>
+          <strong class="admin-kpi-val" id="kpi-replies">0</strong>
+        </div>
+      </div>
+
+      <!-- Abas -->
+      <div class="admin-tabs" role="tablist" aria-label="Seções do painel">
+        <button type="button" class="admin-tab is-active" data-admin-tab="memories" role="tab" aria-selected="true">
+          <i class="fa-solid fa-comments" aria-hidden="true"></i> Memórias &amp; Moderação
+        </button>
+        <button type="button" class="admin-tab" data-admin-tab="places" role="tab" aria-selected="false">
+          <i class="fa-solid fa-heart" aria-hidden="true"></i> Curtidas por Lugar
+        </button>
+        <button type="button" class="admin-tab" data-admin-tab="settings" role="tab" aria-selected="false">
+          <i class="fa-solid fa-sliders" aria-hidden="true"></i> Proteção &amp; Site
+        </button>
+        <button type="button" class="admin-tab" data-admin-tab="security" role="tab" aria-selected="false">
+          <i class="fa-solid fa-key" aria-hidden="true"></i> Senha &amp; Exportar
+        </button>
+      </div>
+
+      <!-- ABA 1: MEMÓRIAS -->
+      <div class="admin-panel" data-admin-panel="memories">
+        <div class="admin-toolbar">
+          <div class="admin-status-pills" id="admin-status-filters">
+            <button type="button" class="filter-pill is-active" data-status-filter="all">Todas</button>
+            <button type="button" class="filter-pill" data-status-filter="attention">Pendentes / Denúncias</button>
+            <button type="button" class="filter-pill" data-status-filter="approved">Publicadas</button>
+            <button type="button" class="filter-pill" data-status-filter="hidden">Ocultas</button>
+            <button type="button" class="filter-pill" data-status-filter="featured">Fixadas</button>
+          </div>
+          <div class="admin-toolbar-right">
+            <select id="admin-place-filter" class="wall-sort" aria-label="Filtrar por lugar">
+              <option value="all">Todos os lugares</option>
+            </select>
+            <label class="wall-search">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <input type="search" id="admin-search" placeholder="Buscar texto ou autor..." />
+            </label>
+          </div>
+        </div>
+
+        <div id="admin-memories-list" class="admin-memories-list"></div>
+      </div>
+
+      <!-- ABA 2: CURTIDAS POR LUGAR -->
+      <div class="admin-panel" data-admin-panel="places" hidden>
+        <div class="admin-card">
+          <h2>Curtidas (“Eu também lembro disso”) e participação por espaço</h2>
+          <p class="admin-card-desc">Acompanhe o engajamento em cada página. Se precisar limpar números após testes, ajuste diretamente o contador abaixo.</p>
+          <div id="admin-places-table" class="admin-places-grid"></div>
+        </div>
+      </div>
+
+      <!-- ABA 3: CONFIGURAÇÕES & PROTEÇÃO -->
+      <div class="admin-panel" data-admin-panel="settings" hidden>
+        <form id="admin-settings-form" class="admin-card admin-settings-form">
+          <h2>Proteção da comunidade e aviso do site</h2>
+          <p class="admin-card-desc">Controle como as memórias entram no ar e ative avisos ou filtros automáticos sem precisar mexer em código.</p>
+
+          <label class="admin-toggle-row">
+            <input type="checkbox" name="require_moderation" />
+            <span>
+              <strong>Ativar moderação prévia</strong>
+              <small>Quando ligada, toda nova memória entra como “Pendente” e só aparece no site depois que você aprovar aqui.</small>
+            </span>
+          </label>
+
+          <label class="admin-toggle-row">
+            <input type="checkbox" name="allow_new_memories" />
+            <span>
+              <strong>Permitir envio de novas memórias</strong>
+              <small>Desmarque se quiser pausar temporariamente novas publicações no mural.</small>
+            </span>
+          </label>
+
+          <label class="admin-toggle-row">
+            <input type="checkbox" name="allow_replies" />
+            <span>
+              <strong>Permitir respostas entre moradores</strong>
+              <small>Controla se visitantes podem responder às memórias uns dos outros.</small>
+            </span>
+          </label>
+
+          <div class="field-group">
+            <label for="setting-blocked-words">Filtro automático de palavras (separadas por vírgula)</label>
+            <textarea id="setting-blocked-words" name="blocked_words" rows="3" placeholder="Ex.: palavrão1, spam, http://, aposta"></textarea>
+            <p class="form-hint" style="margin-top: 6px;">Se alguém escrever alguma palavra dessa lista, a mensagem não vai ao ar sozinha — cai direto na sua fila de revisão.</p>
+          </div>
+
+          <div class="field-group">
+            <label for="setting-site-notice">Aviso opcional no topo do site</label>
+            <input id="setting-site-notice" name="site_notice" type="text" maxlength="180" placeholder="Ex.: Exposição presencial na Praça da Sé neste sábado às 17h! (deixe vazio para ocultar)" />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Salvar configurações</button>
+          </div>
+          <div class="form-feedback" id="admin-settings-feedback" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <!-- ABA 4: SENHA & EXPORTAR -->
+      <div class="admin-panel" data-admin-panel="security" hidden>
+        <div class="admin-two-col">
+          <form id="admin-password-form" class="admin-card">
+            <h2>Alterar senha de acesso</h2>
+            <p class="admin-card-desc">Sua senha inicial é <code>admin123</code>. Recomendamos trocar por uma senha mais forte antes da divulgação pública.</p>
+            <div class="field-group">
+              <label for="pass-current">Senha atual</label>
+              <input id="pass-current" name="current_password" type="password" required />
+            </div>
+            <div class="field-group">
+              <label for="pass-new">Nova senha (mínimo 6 caracteres)</label>
+              <input id="pass-new" name="new_password" type="password" minlength="6" required />
+            </div>
+            <div class="field-group">
+              <label for="pass-confirm">Confirmar nova senha</label>
+              <input id="pass-confirm" name="confirm_password" type="password" minlength="6" required />
+            </div>
+            <button type="submit" class="btn btn-ocean"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Atualizar senha</button>
+            <div class="form-feedback" id="admin-pass-feedback" role="status" aria-live="polite"></div>
+          </form>
+
+          <div class="admin-card">
+            <h2>Exportar dados para relatório da Extensão (FLF)</h2>
+            <p class="admin-card-desc">Baixe todas as memórias, respostas e contadores de curtidas para guardar backup ou anexar no relatório acadêmico de Arquitetura e Urbanismo.</p>
+            <div class="admin-export-stack">
+              <button type="button" class="btn btn-primary" id="btn-export-csv-2"><i class="fa-solid fa-table" aria-hidden="true"></i> Baixar planilha CSV (Excel / Google Sheets)</button>
+              <button type="button" class="btn btn-secondary" id="btn-export-json-2"><i class="fa-solid fa-database" aria-hidden="true"></i> Baixar backup completo JSON</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL DE EDIÇÃO DE MEMÓRIA -->
+  <div id="admin-edit-modal" class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title" hidden>
+    <div class="admin-modal-card">
+      <div class="admin-modal-head">
+        <h2 id="edit-modal-title">Editar memória</h2>
+        <button type="button" class="admin-modal-close" id="btn-close-edit" aria-label="Fechar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </div>
+      <form id="admin-edit-form" class="memory-form">
+        <input type="hidden" name="id" />
+        <div class="field-row">
+          <div class="field-group">
+            <label for="edit-author">Nome do morador</label>
+            <input id="edit-author" name="author_name" type="text" maxlength="80" required />
+          </div>
+          <div class="field-group">
+            <label for="edit-info">Idade / Bairro</label>
+            <input id="edit-info" name="author_info" type="text" maxlength="80" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label for="edit-place">Lugar</label>
+            <select id="edit-place" name="place_slug"></select>
+          </div>
+          <div class="field-group">
+            <label for="edit-era">Época</label>
+            <input id="edit-era" name="era_tag" type="text" maxlength="40" placeholder="Ex.: Anos 80" />
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="edit-content">Texto da memória</label>
+          <textarea id="edit-content" name="content" rows="5" maxlength="1200" required></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check" aria-hidden="true"></i> Salvar alterações</button>
+          <button type="button" class="btn btn-secondary" id="btn-cancel-edit">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

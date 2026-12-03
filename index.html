@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-root-prefix="">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,9 +7,11 @@
   <meta name="description" content="Puxe uma cadeira e escute as histórias da nossa Sobral contadas por quem viveu cada praça, cinema de rua e banho no Rio Acaraú." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Sobral, Lugar de Memória" />
-  <meta property="og:description" content="De sobralense pra sobralense: cada praça e cantinho da nossa cidade com sua própria história contada pelos mais velhos." />
-  <meta property="og:image" content="media/ilustracao-calcada.webp" />
-  <link rel="icon" type="image/svg+xml" href="media/logo-sobral-memoria.svg" />
+  <meta property="og:description" content="De sobralense pra sobralense: cada praça e cantinho da nossa cidade com sua própria história contada pelos moradores." />
+  <meta property="og:image" content="https://luisaugustomp.github.io/sobral-memoria/media/ilustracao-calcada.webp" />
+  <link rel="icon" type="image/png" href="media/logo-sobral-memoria.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
@@ -19,21 +21,26 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="index.html">
-        <img class="brand-logo" src="media/logo-sobral-memoria.svg" alt="" width="40" height="40" />
+        <img class="brand-logo" src="media/logo-sobral-memoria.webp" alt="" width="48" height="48" />
         <span>
           <span class="brand-name">Sobral, Lugar de Memória</span>
           <span class="brand-city">Histórias da nossa gente</span>
         </span>
       </a>
-      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="nav-principal">
-        <i class="fa-solid fa-bars" aria-hidden="true"></i> Menu
-      </button>
-      <nav id="nav-principal" class="site-nav" data-site-nav aria-label="Navegação principal">
-        <a href="#lugares"><i class="fa-solid fa-map-pin" aria-hidden="true"></i> Lugares</a>
-        <a href="#vozes"><i class="fa-solid fa-comments" aria-hidden="true"></i> Quem conta</a>
-        <a href="#participar"><i class="fa-solid fa-heart" aria-hidden="true"></i> Conte a sua</a>
-        <a href="qrcodes/index.html"><i class="fa-solid fa-qrcode" aria-hidden="true"></i> QR Codes</a>
-      </nav>
+      <div class="header-right">
+        <div class="font-controls font-controls--header" role="group" aria-label="Ajustar tamanho da letra">
+          <button type="button" class="font-btn" data-font-action="decrease" aria-label="Diminuir letra">A−</button>
+          <button type="button" class="font-btn" data-font-action="increase" aria-label="Aumentar letra">A+</button>
+        </div>
+        <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="nav-principal">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i> Menu
+        </button>
+        <nav id="nav-principal" class="site-nav" data-site-nav aria-label="Navegação principal">
+          <a href="#lugares"><i class="fa-solid fa-map-pin" aria-hidden="true"></i> Lugares</a>
+          <a href="#vozes"><i class="fa-solid fa-comments" aria-hidden="true"></i> Quem conta</a>
+          <a href="#participar"><i class="fa-solid fa-heart" aria-hidden="true"></i> Mural de memórias</a>
+        </nav>
+      </div>
     </div>
   </header>
 
@@ -44,7 +51,7 @@
         <div class="hero-stagger">
           <p class="hand-note">Puxe uma cadeira e chegue mais perto</p>
           <h1 class="hero-title" style="margin-top: 6px;">As histórias da nossa Sobral contadas por quem viveu aqui</h1>
-          <p class="hero-lead">Cada praça, cinema antigo, beira de rio e calçada guarda lembranças que só o povo sobralense conhece. Escolha um lugar abaixo para ler as histórias dos nossos moradores mais velhos e enviar a sua memória também.</p>
+          <p class="hero-lead">Cada praça, cinema antigo, beira de rio e calçada guarda lembranças que só o povo sobralense conhece. Escolha um lugar abaixo para ler as histórias dos nossos moradores, curtir o que você também viveu e trocar memórias com a vizinhança.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#lugares">
               <i class="fa-solid fa-compass" aria-hidden="true"></i>
@@ -52,18 +59,14 @@
             </a>
             <a class="btn btn-secondary" href="#participar">
               <i class="fa-solid fa-pen-fancy" aria-hidden="true"></i>
-              Enviar minha lembrança
+              Compartilhar minha memória
             </a>
           </div>
-          <p class="hero-welcome-note">
-            <i class="fa-solid fa-qrcode" aria-hidden="true"></i>
-            <span>Escaneou o banner na praça? Você também faz parte dessa história!</span>
-          </p>
         </div>
 
         <figure class="hero-illustration hero-stagger">
           <div class="illustration-card">
-            <img src="media/ilustracao-calcada.webp" alt="Ilustração de moradores idosos e uma jovem conversando sorridentes em cadeiras na calçada sob uma árvore em Sobral" width="1200" height="900" />
+            <img src="media/ilustracao-calcada.webp" alt="Ilustração em caneta nanquim e aquarela de moradores idosos e uma jovem conversando sorridentes em cadeiras na calçada sob uma árvore em Sobral" width="1200" height="900" />
           </div>
           <figcaption class="illustration-caption">Conversa boa na calçada, no fim da tarde sobralense</figcaption>
         </figure>
@@ -76,7 +79,7 @@
         <div class="section-head" data-reveal>
           <div>
             <h2 class="section-title" id="titulo-lugares">Escolha um cantinho de Sobral</h2>
-            <p class="section-lead">Toque em qualquer lugar abaixo para abrir a história completa, arrastar o comparador de fotos antigas e mandar no WhatsApp pra família.</p>
+            <p class="section-lead">Toque em qualquer lugar abaixo para ler a história completa, arrastar o comparador de fotos antigas e conversar com outros moradores no mural de cada espaço.</p>
           </div>
         </div>
 
@@ -88,7 +91,10 @@
                 <span class="place-pill"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Antes e Depois interativo</span>
               </div>
               <div class="place-card-body">
-                <h3 class="place-card-title">Praça do Patrocínio</h3>
+                <div class="place-card-head-row">
+                  <h3 class="place-card-title">Praça do Patrocínio</h3>
+                  <div class="card-stats" data-place-stats="praca-do-patrocinio" aria-label="Interações neste lugar"></div>
+                </div>
                 <p class="place-card-quote">“Chegar aqui nos anos 80 foi uma beleza, a praça era viva demais. Na época de São João, o povo se reunia para ver as quadrilhas e as novenas eram coisa de cinema.”</p>
                 <div class="place-card-foot">
                   <span class="teller-chip"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Dona Maria de Lourdes, 81</span>
@@ -105,7 +111,10 @@
                 <span class="place-pill"><i class="fa-solid fa-chess-board" aria-hidden="true"></i> Praça do Abrigo</span>
               </div>
               <div class="place-card-body">
-                <h3 class="place-card-title">Praça Quirino Rodrigues</h3>
+                <div class="place-card-head-row">
+                  <h3 class="place-card-title">Praça do Abrigo (Quirino Rodrigues)</h3>
+                  <div class="card-stats" data-place-stats="praca-quirino-rodrigues" aria-label="Interações neste lugar"></div>
+                </div>
                 <p class="place-card-quote">“Todo fim de tarde a gente chega, puxa uma cadeira e já vai logo pro jogo. Mas o que eu sinto falta mesmo é da quadra de esportes que era o coração da praça.”</p>
                 <div class="place-card-foot">
                   <span class="teller-chip"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Seu Júlio, 62</span>
@@ -119,10 +128,33 @@
             <div class="place-card-inner">
               <div class="place-card-media place-card-media--portrait">
                 <img src="media/boulevard-do-arco.webp" alt="Arco de Nossa Senhora de Fátima na Boulevard do Arco em Sobral ao fim da tarde" loading="lazy" width="1100" height="1650" />
-                <span class="place-pill"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Antes e Depois + 5 fotos</span>
+                <span class="place-pill"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Antes e Depois + fotos antigas</span>
               </div>
               <div class="place-card-body">
-                <h3 class="place-card-title">Boulevard do Arco &amp; Beco do Cotovelo</h3>
+                <div class="place-card-head-row">
+                  <h3 class="place-card-title">Boulevard do Arco</h3>
+                  <div class="card-stats" data-place-stats="boulevard-do-arco" aria-label="Interações neste lugar"></div>
+                </div>
+                <p class="place-card-quote">“Ele ainda lembra do posto de gasolina que ficava bem em frente ao Arco, na Boulevard — antes de tudo aquilo mudar do jeito que está hoje.”</p>
+                <div class="place-card-foot">
+                  <span class="teller-chip"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Seu Luiz &amp; Dona Socorro</span>
+                  <span class="read-more-link">Ler história <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <a class="place-card" href="lugares/coluna-da-hora/index.html" data-reveal>
+            <div class="place-card-inner">
+              <div class="place-card-media">
+                <img src="media/coluna-da-hora.webp" alt="Praça da Coluna da Hora em Sobral sob céu azul" loading="lazy" width="1400" height="933" />
+                <span class="place-pill"><i class="fa-solid fa-music" aria-hidden="true"></i> Beco, Coluna &amp; Santana</span>
+              </div>
+              <div class="place-card-body">
+                <div class="place-card-head-row">
+                  <h3 class="place-card-title">Coluna da Hora, Beco do Cotovelo &amp; Colégio Santana</h3>
+                  <div class="card-stats" data-place-stats="coluna-da-hora" aria-label="Interações neste lugar"></div>
+                </div>
                 <p class="place-card-quote">“Nas quintas-feiras a gente ia ao Cine Rangel e depois descia pro Beco do Cotovelo jantar na pizzaria da Beth. Era a Quinta sem Lei!”</p>
                 <div class="place-card-foot">
                   <span class="teller-chip"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Seu Luiz &amp; Dona Socorro</span>
@@ -136,10 +168,13 @@
             <div class="place-card-inner">
               <div class="place-card-media">
                 <img src="media/rio-acarau.webp" alt="Rio Acaraú junto à Margem Esquerda em Sobral" loading="lazy" width="1400" height="933" />
-                <span class="place-pill"><i class="fa-solid fa-water" aria-hidden="true"></i> Nova conversa</span>
+                <span class="place-pill"><i class="fa-solid fa-water" aria-hidden="true"></i> Beira do rio</span>
               </div>
               <div class="place-card-body">
-                <h3 class="place-card-title">Rio Acaraú &amp; As Prainhas</h3>
+                <div class="place-card-head-row">
+                  <h3 class="place-card-title">Rio Acaraú &amp; As Prainhas</h3>
+                  <div class="card-stats" data-place-stats="rio-acarau" aria-label="Interações neste lugar"></div>
+                </div>
                 <p class="place-card-quote">“Os pais levavam a gente no domingo de manhã pro rio, pra prainha, ali no Pintinho. Infelizmente não pude mais voltar, mas sinto muita falta de estar lá.”</p>
                 <div class="place-card-foot">
                   <span class="teller-chip"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Seu Francisco Evandro, 62</span>
@@ -156,7 +191,10 @@
                 <span class="place-pill"><i class="fa-solid fa-film" aria-hidden="true"></i> Cinemas de rua</span>
               </div>
               <div class="place-card-body">
-                <h3 class="place-card-title">Cine Alvorada &amp; Cine Rangel</h3>
+                <div class="place-card-head-row">
+                  <h3 class="place-card-title">Cine Alvorada &amp; Cine Rangel</h3>
+                  <div class="card-stats" data-place-stats="cine-alvorada" aria-label="Interações neste lugar"></div>
+                </div>
                 <p class="place-card-quote">“Sinto saudade do Cine Alvorada, porque lá fez parte da minha juventude. Apesar de ter cinema hoje, não é igual como era antes; batia um sentimento mais forte.”</p>
                 <div class="place-card-foot">
                   <span class="teller-chip"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Duas entrevistas</span>
@@ -173,7 +211,10 @@
                 <span class="place-pill"><i class="fa-solid fa-church" aria-hidden="true"></i> Parques, Sé &amp; Clubes</span>
               </div>
               <div class="place-card-body">
-                <h3 class="place-card-title">Praça da Sé &amp; Centro Histórico</h3>
+                <div class="place-card-head-row">
+                  <h3 class="place-card-title">Praça da Sé &amp; Centro Histórico</h3>
+                  <div class="card-stats" data-place-stats="praca-da-se" aria-label="Interações neste lugar"></div>
+                </div>
                 <p class="place-card-quote">“Tinha um parque que todo ano vinha ali pertinho da Prefeitura. Lá nós nos encontramos, quase toda noite conversava, e nisso se tornou um namoro gravado até hoje.”</p>
                 <div class="place-card-foot">
                   <span class="teller-chip"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Seu Francisco Evandro, 62</span>
@@ -186,24 +227,24 @@
       </div>
     </section>
 
-    <!-- Aquarela fiel do Arco real de Sobral + propósito popular -->
+    <!-- Croqui do Arco de Sobral + propósito popular -->
     <section class="band" aria-labelledby="titulo-porque">
       <div class="wrap community-feature">
         <figure class="hero-illustration" data-reveal>
           <div class="illustration-card" style="max-width: 440px;">
-            <img src="media/ilustracao-arco-sobral.webp" alt="Aquarela fiel do Arco de Nossa Senhora de Fátima em Sobral, com a inscrição Ave Gratia Plena e um casal caminhando ao entardecer" loading="lazy" width="933" height="1400" />
+            <img src="media/ilustracao-arco-sobral.webp" alt="Ilustração em nanquim e aquarela do Arco de Nossa Senhora de Fátima em Sobral, com a inscrição Ave Gratia Plena e um casal caminhando ao entardecer" loading="lazy" width="933" height="1400" />
           </div>
-          <figcaption class="illustration-caption">Nosso Arco de Nossa Senhora de Fátima em aquarela</figcaption>
+          <figcaption class="illustration-caption">Nosso Arco de Nossa Senhora de Fátima em nanquim e aquarela</figcaption>
         </figure>
 
         <div data-reveal>
           <p class="hand-note">Como funciona este espaço</p>
           <h2 class="section-title" id="titulo-porque" style="margin-top: 4px;">As histórias que dão vida às praças de Sobral</h2>
-          <p class="section-lead">Este é um projeto aberto para toda a população de Sobral. Cada praça participante recebe um banner com QR Code para que qualquer pessoa, pelo celular, conheça as memórias de quem viveu ali e compartilhe a sua própria história.</p>
+          <p class="section-lead">Este é um projeto aberto e coletivo para toda a população de Sobral. Aqui, qualquer pessoa pode conhecer as memórias de quem viveu em cada canto da cidade, reagir às histórias e conversar com outros moradores.</p>
           <ul class="community-points">
-            <li><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i><span>Leitura simples no celular, mesmo sob o sol, com botão para aumentar o tamanho da letra sempre que precisar.</span></li>
-            <li><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Qualquer sobralense pode preencher o formulário abaixo e enviar sua lembrança direto no WhatsApp da equipe para entrar no site.</span></li>
-            <li><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Cada lugar tem seu próprio link para você mandar no grupo da família e puxar conversa sobre a Sobral de antigamente.</span></li>
+            <li><i class="fa-solid fa-text-height" aria-hidden="true"></i><span>Leitura simples e confortável no celular ou computador, com botões A− e A+ para ajustar o tamanho da letra quando quiser.</span></li>
+            <li><i class="fa-solid fa-comments" aria-hidden="true"></i><span>Cada espaço tem seu próprio mural de comentários: publique sua lembrança, curta os relatos de outros moradores e responda às histórias da sua época.</span></li>
+            <li><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Cada lugar tem link direto pra você mandar no grupo da família e puxar conversa sobre a Sobral de antigamente.</span></li>
           </ul>
         </div>
       </div>
@@ -247,7 +288,7 @@
             </div>
             <p>Fala com carinho das rodinhas de jogo e dos trailers de churros e sorvete, mas lembra com saudade da antiga quadra que juntava molecada e famílias inteiras.</p>
             <div class="teller-row-links">
-              <a href="lugares/praca-quirino-rodrigues/index.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Ler sobre a Praça Quirino Rodrigues</a>
+              <a href="lugares/praca-quirino-rodrigues/index.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Ler sobre a Praça do Abrigo</a>
             </div>
           </article>
 
@@ -261,7 +302,8 @@
             </div>
             <p>Olhando fotografias dos anos 70 a 90, voltaram a ser adolescentes lembrando do Coração de Jesus, do Santana, da Quinta sem Lei na pizzaria da Beth e do antigo posto diante do Arco.</p>
             <div class="teller-row-links">
-              <a href="lugares/boulevard-do-arco/index.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Boulevard do Arco &amp; Beco</a>
+              <a href="lugares/boulevard-do-arco/index.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Boulevard do Arco</a>
+              <a href="lugares/coluna-da-hora/index.html"><i class="fa-solid fa-music" aria-hidden="true"></i> Coluna da Hora, Beco &amp; Santana</a>
               <a href="lugares/cine-alvorada/index.html"><i class="fa-solid fa-film" aria-hidden="true"></i> Cine Rangel</a>
             </div>
           </article>
@@ -285,111 +327,187 @@
       </div>
     </section>
 
-    <!-- Mural aberto de participação popular (Amarelo Estação Pastel!) -->
-    <section class="band band-estacao" id="participar" aria-labelledby="titulo-participar">
+    <!-- Mural Vivo Unificado de Todas as Memórias de Sobral (Amarelo Estação Pastel!) -->
+    <section class="band band-estacao" id="participar" aria-labelledby="titulo-participar" data-community-wall data-community-scope="all" data-place-slug="sobral-geral">
       <div class="wrap">
         <div class="participate-box" data-reveal>
           <div>
             <figure class="hero-illustration" style="margin-bottom: 18px;">
               <div class="illustration-card">
-                <img src="media/ilustracao-memorias-sobral.webp" alt="Ilustração das memórias de Sobral: bandeirinhas de São João, mesa de azulejo com dominó e duas xícaras de café, ingresso de cinema antigo e ondas do Rio Acaraú" loading="lazy" width="1100" height="825" />
+                <img src="media/ilustracao-memorias-sobral.webp" alt="Ilustração em nanquim e aquarela das memórias de Sobral: bandeirinhas de São João, mesa de azulejo com dominó e duas xícaras de café, ingresso de cinema antigo e ondas do Rio Acaraú" loading="lazy" width="1100" height="825" />
               </div>
             </figure>
-            <p class="hand-note">Esse projeto também é seu!</p>
+            <p class="hand-note">Esse mural é de toda Sobral!</p>
             <h2 class="section-title" id="titulo-participar" style="margin-top: 4px;">Qual cantinho de Sobral mora na sua memória?</h2>
-            <p class="section-lead">Vale uma festa de São João, um sorvete depois da missa, uma tarde no rio ou uma amizade de praça. Sua história chega direto pra nossa equipe revisar e publicar aqui no site!</p>
+            <p class="section-lead">Compartilhe uma festa de São João, um sorvete depois da missa, uma tarde no rio ou uma amizade de praça. Sua memória aparece aqui no mural pra cidade inteira ler, curtir e responder.</p>
+
+            <div class="community-counters" aria-label="Participação da comunidade">
+              <div class="counter-pill">
+                <i class="fa-solid fa-heart" aria-hidden="true"></i>
+                <strong data-stat-total="likes">0</strong>
+                <span>“também lembro”</span>
+              </div>
+              <div class="counter-pill">
+                <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                <strong data-stat-total="memories">0</strong>
+                <span>memórias</span>
+              </div>
+              <div class="counter-pill">
+                <i class="fa-solid fa-comments" aria-hidden="true"></i>
+                <strong data-stat-total="replies">0</strong>
+                <span>respostas</span>
+              </div>
+            </div>
           </div>
 
           <div>
-            <form class="memory-form" data-memory-wall="sobral-geral" data-place-label="Sobral (Capa do site)">
+            <form class="memory-form" data-memory-form>
               <div class="field-row">
                 <div class="field-group">
                   <label for="nome-geral">Seu nome ou apelido</label>
-                  <input id="nome-geral" name="nome" type="text" placeholder="Ex.: Dona Francisca, João..." maxlength="60" required />
+                  <input id="nome-geral" name="nome" type="text" placeholder="Ex.: Dona Francisca, João..." maxlength="80" required />
                 </div>
                 <div class="field-group">
                   <label for="idade-geral">Idade ou bairro (opcional)</label>
-                  <input id="idade-geral" name="idade" type="text" placeholder="Ex.: 68 anos · Centro" maxlength="60" />
+                  <input id="idade-geral" name="idade" type="text" placeholder="Ex.: 68 anos · Centro" maxlength="80" />
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="lugar-geral">De qual lugar você lembra?</label>
+                  <select id="lugar-geral" name="lugar">
+                    <option value="sobral-geral">Sobral em geral</option>
+                    <optgroup label="Lugares com histórias publicadas">
+                      <option value="praca-do-patrocinio">Praça do Patrocínio</option>
+                      <option value="praca-quirino-rodrigues">Praça do Abrigo (Quirino Rodrigues)</option>
+                      <option value="boulevard-do-arco">Boulevard do Arco</option>
+                      <option value="coluna-da-hora">Coluna da Hora, Beco do Cotovelo &amp; Colégio Santana</option>
+                      <option value="rio-acarau">Rio Acaraú &amp; As Prainhas</option>
+                      <option value="cine-alvorada">Cine Alvorada &amp; Cine Rangel</option>
+                      <option value="praca-da-se">Praça da Sé &amp; Centro Histórico</option>
+                    </optgroup>
+                    <optgroup label="Próximas paradas">
+                      <option value="teatro-sao-joao">Teatro São João</option>
+                      <option value="estacao-ferroviaria">Estação Ferroviária</option>
+                      <option value="igreja-do-rosario">Igreja do Rosário</option>
+                    </optgroup>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="epoca-geral">Época (opcional)</label>
+                  <select id="epoca-geral" name="epoca">
+                    <option value="">Qualquer época</option>
+                    <option value="Anos 50–60">Anos 50–60</option>
+                    <option value="Anos 70">Anos 70</option>
+                    <option value="Anos 80">Anos 80</option>
+                    <option value="Anos 90">Anos 90</option>
+                    <option value="Anos 2000">Anos 2000</option>
+                    <option value="Dias de hoje">Dias de hoje</option>
+                  </select>
                 </div>
               </div>
               <div class="field-group">
-                <label for="lembranca-geral">Conta pra gente uma lembrança boa de Sobral</label>
-                <textarea id="lembranca-geral" name="lembranca" placeholder="Ex.: Eu adorava ir com meus pais ver as luzes na Praça da Sé ou tomar banho no Pintinho..." maxlength="800" required></textarea>
+                <label for="lembranca-geral">Conta pra gente sua lembrança de Sobral</label>
+                <textarea id="lembranca-geral" name="lembranca" placeholder="Ex.: Eu adorava ir com meus pais ver as luzes na Praça da Sé ou tomar banho no Pintinho..." maxlength="1200" required></textarea>
               </div>
-              <p class="form-hint"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Ao tocar abaixo, seu WhatsApp abre na hora com a mensagem prontinha para nossa equipe colocar no site. Se tiver foto antiga, já pode mandar lá também.</p>
               <div class="form-actions">
-                <button type="submit" class="btn btn-whatsapp">
-                  <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-                  Enviar minha memória no Zap
+                <button type="submit" class="btn btn-primary">
+                  <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                  Publicar minha memória
                 </button>
-                <button type="button" class="btn btn-secondary" data-whatsapp-share data-place-name="os lugares de memória de Sobral">
-                  <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
-                  Convidar amigos
+                <button type="button" class="btn btn-secondary btn-sm" data-whatsapp-photo="Sobral">
+                  <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                  Enviar foto antiga no Zap
                 </button>
               </div>
               <div class="form-feedback" data-form-feedback role="status" aria-live="polite"></div>
             </form>
-            <div class="visitor-memories-list" data-memory-list="sobral-geral" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- Mural coletivo reunindo todos os lugares de Sobral -->
+        <div class="community-wall-board" id="mural-comunidade">
+          <div class="wall-board-head">
+            <div>
+              <h3 class="wall-board-title">Memórias de toda Sobral</h3>
+              <p class="wall-board-sub" data-memories-count>Carregando memórias...</p>
+            </div>
+            <div class="wall-controls">
+              <label class="wall-search">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input type="search" data-memories-search placeholder="Buscar lugar, nome ou lembrança..." aria-label="Buscar memórias" />
+              </label>
+              <select class="wall-sort" data-memories-sort aria-label="Ordenar memórias">
+                <option value="recent">Mais recentes</option>
+                <option value="likes">Mais curtidas</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="wall-filter-pills" data-place-filters role="group" aria-label="Filtrar memórias por lugar">
+            <button type="button" class="filter-pill is-active" data-filter-place="all" aria-pressed="true">Todos os lugares</button>
+            <button type="button" class="filter-pill" data-filter-place="praca-do-patrocinio" aria-pressed="false">Praça do Patrocínio</button>
+            <button type="button" class="filter-pill" data-filter-place="praca-quirino-rodrigues" aria-pressed="false">Praça do Abrigo</button>
+            <button type="button" class="filter-pill" data-filter-place="boulevard-do-arco" aria-pressed="false">Boulevard do Arco</button>
+            <button type="button" class="filter-pill" data-filter-place="coluna-da-hora" aria-pressed="false">Coluna da Hora &amp; Beco</button>
+            <button type="button" class="filter-pill" data-filter-place="rio-acarau" aria-pressed="false">Rio Acaraú</button>
+            <button type="button" class="filter-pill" data-filter-place="cine-alvorada" aria-pressed="false">Cinemas de rua</button>
+            <button type="button" class="filter-pill" data-filter-place="praca-da-se" aria-pressed="false">Praça da Sé</button>
+            <button type="button" class="filter-pill" data-filter-place="outros" aria-pressed="false">Outros cantinhos</button>
+          </div>
+
+          <div class="memories-feed" data-memories-feed aria-live="polite"></div>
+
+          <div class="wall-more-wrap">
+            <button type="button" class="btn btn-secondary" data-memories-more hidden>Ver mais memórias</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Próximas praças -->
+    <!-- Próximas praças (agora clicáveis para já receberem memórias da população!) -->
     <section class="band" id="proximas" aria-labelledby="titulo-proximas">
       <div class="wrap">
         <div class="section-head" data-reveal>
           <div>
             <h2 class="section-title" id="titulo-proximas">Próximas paradas da nossa conversa</h2>
-            <p class="section-lead">A caminhada continua! Esses lugares já foram fotografados e logo vão ganhar páginas próprias com novas histórias de moradores.</p>
+            <p class="section-lead">A caminhada continua! Esses lugares já foram fotografados e você já pode clicar em qualquer um deles para deixar sua lembrança no mural.</p>
           </div>
-          <a class="btn btn-soft btn-sm" href="qrcodes/index.html"><i class="fa-solid fa-qrcode" aria-hidden="true"></i> Ver QR Codes dos banners</a>
         </div>
 
         <div class="next-listen-grid">
-          <article class="next-listen-card" data-reveal>
+          <a class="next-listen-card next-listen-card--interactive" href="#participar" data-prefill-place="teatro-sao-joao" data-prefill-label="o Teatro São João" data-reveal>
             <div class="next-listen-img">
               <img src="media/teatro-sao-joao.webp" alt="Fachada rosa do Teatro São João em Sobral ao entardecer" loading="lazy" width="1400" height="933" />
             </div>
             <div class="next-listen-body">
               <h3>Teatro São João</h3>
               <p>Aberto desde 1880, palco de peças, músicas e noites inesquecíveis no coração de Sobral.</p>
-              <span class="listen-badge"><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i> Em breve com relatos</span>
+              <span class="listen-badge"><i class="fa-solid fa-pen-fancy" aria-hidden="true"></i> Contar memória daqui</span>
             </div>
-          </article>
+          </a>
 
-          <article class="next-listen-card" data-reveal>
+          <a class="next-listen-card next-listen-card--interactive" href="#participar" data-prefill-place="estacao-ferroviaria" data-prefill-label="a Estação Ferroviária" data-reveal>
             <div class="next-listen-img">
               <img src="media/estacao-ferroviaria.webp" alt="Estação Ferroviária de Sobral refletida no espelho d'água" loading="lazy" width="1400" height="788" />
             </div>
             <div class="next-listen-body">
               <h3>Estação Ferroviária</h3>
               <p>Lugar de despedidas, chegadas de trem e histórias de quem viajou pelos trilhos do Ceará.</p>
-              <span class="listen-badge"><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i> Em breve com relatos</span>
+              <span class="listen-badge"><i class="fa-solid fa-pen-fancy" aria-hidden="true"></i> Contar memória daqui</span>
             </div>
-          </article>
+          </a>
 
-          <article class="next-listen-card" data-reveal>
-            <div class="next-listen-img">
-              <img src="media/coluna-da-hora.webp" alt="Praça da Coluna da Hora em Sobral sob céu azul" loading="lazy" width="1400" height="933" />
-            </div>
-            <div class="next-listen-body">
-              <h3>Praça da Coluna da Hora</h3>
-              <p>Sombra boa no meio do centro, bancos de encontro e relógio que marcou gerações.</p>
-              <span class="listen-badge"><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i> Em breve com relatos</span>
-            </div>
-          </article>
-
-          <article class="next-listen-card" data-reveal>
+          <a class="next-listen-card next-listen-card--interactive" href="#participar" data-prefill-place="igreja-do-rosario" data-prefill-label="a Igreja do Rosário" data-reveal>
             <div class="next-listen-img">
               <img src="media/igreja-do-rosario.webp" alt="Igreja do Rosário em Sobral" loading="lazy" width="500" height="375" />
             </div>
             <div class="next-listen-body">
               <h3>Igreja do Rosário</h3>
               <p>Uma das igrejas mais antigas da cidade, guardando histórias de fé, casamentos e procissões.</p>
-              <span class="listen-badge"><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i> Em breve com relatos</span>
+              <span class="listen-badge"><i class="fa-solid fa-pen-fancy" aria-hidden="true"></i> Contar memória daqui</span>
             </div>
-          </article>
+          </a>
         </div>
       </div>
     </section>
@@ -400,19 +518,19 @@
       <div class="footer-grid">
         <div>
           <div class="footer-brand">
-            <img class="brand-logo brand-logo--sm" src="media/logo-sobral-memoria.svg" alt="" width="28" height="28" />
+            <img class="brand-logo brand-logo--sm" src="media/logo-sobral-memoria.webp" alt="" width="36" height="36" />
             <p class="footer-title">Sobral, Lugar de Memória</p>
           </div>
           <p class="footer-desc">Um espaço aberto e popular para acolher, guardar e celebrar as memórias do povo sobralense em cada praça, esquina e cantinho da cidade.</p>
         </div>
         <ul class="footer-links">
           <li><a href="lugares/praca-do-patrocinio/index.html">Praça do Patrocínio</a></li>
-          <li><a href="lugares/praca-quirino-rodrigues/index.html">Praça Quirino Rodrigues</a></li>
-          <li><a href="lugares/boulevard-do-arco/index.html">Boulevard do Arco &amp; Beco</a></li>
+          <li><a href="lugares/praca-quirino-rodrigues/index.html">Praça do Abrigo (Quirino Rodrigues)</a></li>
+          <li><a href="lugares/boulevard-do-arco/index.html">Boulevard do Arco</a></li>
+          <li><a href="lugares/coluna-da-hora/index.html">Coluna da Hora, Beco &amp; Santana</a></li>
           <li><a href="lugares/rio-acarau/index.html">Rio Acaraú &amp; Prainhas</a></li>
           <li><a href="lugares/cine-alvorada/index.html">Cine Alvorada &amp; Cine Rangel</a></li>
           <li><a href="lugares/praca-da-se/index.html">Praça da Sé &amp; Centro</a></li>
-          <li><a href="qrcodes/index.html">QR Codes para banners</a></li>
         </ul>
       </div>
 
@@ -423,11 +541,12 @@
 
       <div class="footer-bottom">
         <span>De sobralense pra sobralense · Sobral, Ceará</span>
-        <span>Extensão de Arquitetura e Urbanismo · FLF</span>
+        <span>Extensão de Arquitetura e Urbanismo · FLF · <a class="footer-admin-link" href="admin/index.html">Painel da equipe</a></span>
       </div>
     </div>
   </footer>
 
+  <script src="js/supabase-config.js"></script>
   <script src="js/site.js"></script>
 </body>
 </html>
