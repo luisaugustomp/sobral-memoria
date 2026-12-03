@@ -26,6 +26,11 @@
     { slug: 'teatro-sao-joao',         name: 'Teatro São João',                                           shortName: 'Teatro São João',     category: 'em-breve',  path: null },
     { slug: 'estacao-ferroviaria',     name: 'Estação Ferroviária',                                       shortName: 'Estação Ferroviária', category: 'em-breve',  path: null },
     { slug: 'igreja-do-rosario',       name: 'Igreja do Rosário',                                         shortName: 'Igreja do Rosário',   category: 'em-breve',  path: null },
+    { slug: 'museu-dom-jose',          name: 'Museu Dom José',                                            shortName: 'Museu Dom José',      category: 'em-breve',  path: null },
+    { slug: 'museu-do-eclipse',        name: 'Museu do Eclipse',                                          shortName: 'Museu do Eclipse',    category: 'em-breve',  path: null },
+    { slug: 'santa-casa',              name: 'Santa Casa de Misericórdia',                                shortName: 'Santa Casa',          category: 'em-breve',  path: null },
+    { slug: 'estadio-do-junco',        name: 'Estádio do Junco',                                          shortName: 'Estádio do Junco',    category: 'em-breve',  path: null },
+    { slug: 'camara-municipal',        name: 'Palácio João Barbosa (Câmara Municipal)',                   shortName: 'Câmara Municipal',    category: 'em-breve',  path: null },
     { slug: 'sobral-geral',            name: 'Sobral (Lembrança geral)',                                  shortName: 'Sobral em geral',     category: 'geral',     path: 'index.html' }
   ];
 

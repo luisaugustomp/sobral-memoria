@@ -256,7 +256,7 @@
     });
   });
 
-  // ── Cards "Próximas paradas" clicáveis -> pré-selecionam lugar no mural ──
+  // ── Cards "Próximas paradas" clicáveis -> pré-selecionam lugar no mural e filtram conversa ──
   document.querySelectorAll('[data-prefill-place]').forEach((trigger) => {
     trigger.addEventListener('click', (e) => {
       const slug = trigger.getAttribute('data-prefill-place');
@@ -270,6 +270,7 @@
           select.value = slug;
           select.dispatchEvent(new Event('change'));
         }
+        window.dispatchEvent(new CustomEvent('sobral:filter-place', { detail: { slug } }));
         target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
         setTimeout(() => textarea?.focus(), 420);
         showToast(`Conta pra gente sua lembrança sobre ${label}!`);
@@ -403,6 +404,16 @@
         <span class="card-stat" title="Memórias compartilhadas"><i class="fa-solid fa-comments" aria-hidden="true"></i> ${mems}</span>
       `;
       el.classList.add('is-loaded');
+    });
+
+    // 2b. Contadores de memórias nos cards de "Próximas paradas"
+    document.querySelectorAll('[data-upcoming-count]').forEach((el) => {
+      const slug = el.getAttribute('data-upcoming-count');
+      const info = communityState.placesBySlug[slug];
+      const count = info ? info.memories_count || 0 : 0;
+      if (count > 0) {
+        el.innerHTML = `<i class="fa-solid fa-comments" aria-hidden="true"></i> ${pluralize(count, 'memória', 'memórias')} · Participar`;
+      }
     });
 
     // 3. Totais da comunidade na capa (só exibe a barra quando houver interações)
@@ -999,7 +1010,37 @@
       });
     }
 
-    if (sortSelect) {
+      if (filterBar) {
+        window.addEventListener('sobral:filter-place', (ev) => {
+          const targetSlug = ev.detail && ev.detail.slug;
+          if (!targetSlug || scope !== 'all') return;
+          state.filterPlace = targetSlug;
+          state.visibleLimit = 12;
+          let matchedPill = null;
+          filterBar.querySelectorAll('[data-filter-place]').forEach((b) => {
+            const isMatch = b.getAttribute('data-filter-place') === targetSlug;
+            b.classList.toggle('is-active', isMatch);
+            b.setAttribute('aria-pressed', String(isMatch));
+            if (isMatch) matchedPill = b;
+          });
+          // Remove chip temporário anterior, se houver
+          filterBar.querySelector('[data-temp-filter]')?.remove();
+          if (!matchedPill) {
+            const placeName = (DB && DB.placeMap[targetSlug] && DB.placeMap[targetSlug].shortName) || targetSlug;
+            const tempBtn = document.createElement('button');
+            tempBtn.type = 'button';
+            tempBtn.className = 'filter-pill is-active';
+            tempBtn.setAttribute('data-filter-place', targetSlug);
+            tempBtn.setAttribute('data-temp-filter', '1');
+            tempBtn.setAttribute('aria-pressed', 'true');
+            tempBtn.textContent = placeName;
+            filterBar.appendChild(tempBtn);
+          }
+          renderFeed();
+        });
+      }
+
+      if (sortSelect) {
       sortSelect.addEventListener('change', () => {
         state.sortBy = sortSelect.value;
         renderFeed();

@@ -124,7 +124,12 @@ VALUES
   ('teatro-sao-joao',          'Teatro São João',                                              'Teatro São João',       'em-breve',  NULL,                                          8),
   ('estacao-ferroviaria',      'Estação Ferroviária',                                          'Estação Ferroviária',   'em-breve',  NULL,                                          9),
   ('igreja-do-rosario',        'Igreja do Rosário',                                            'Igreja do Rosário',     'em-breve',  NULL,                                         10),
-  ('sobral-geral',             'Sobral (Lembrança geral)',                                     'Sobral em geral',       'geral',     'index.html',                                 11)
+  ('museu-dom-jose',           'Museu Dom José',                                               'Museu Dom José',        'em-breve',  NULL,                                         11),
+  ('museu-do-eclipse',         'Museu do Eclipse',                                             'Museu do Eclipse',      'em-breve',  NULL,                                         12),
+  ('santa-casa',               'Santa Casa de Misericórdia',                                   'Santa Casa',            'em-breve',  NULL,                                         13),
+  ('estadio-do-junco',         'Estádio do Junco',                                             'Estádio do Junco',      'em-breve',  NULL,                                         14),
+  ('camara-municipal',         'Palácio João Barbosa (Câmara Municipal)',                      'Câmara Municipal',      'em-breve',  NULL,                                         15),
+  ('sobral-geral',             'Sobral (Lembrança geral)',                                     'Sobral em geral',       'geral',     'index.html',                                 16)
 ON CONFLICT (slug) DO UPDATE
 SET
   name       = EXCLUDED.name,

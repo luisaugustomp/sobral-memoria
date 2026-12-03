@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="stylesheet" href="css/styles.css?v=20261203b" />
+  <link rel="stylesheet" href="css/styles.css?v=20261203c" />
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para as histórias</a>
@@ -390,6 +390,11 @@
                       <option value="teatro-sao-joao">Teatro São João</option>
                       <option value="estacao-ferroviaria">Estação Ferroviária</option>
                       <option value="igreja-do-rosario">Igreja do Rosário</option>
+                      <option value="museu-dom-jose">Museu Dom José</option>
+                      <option value="museu-do-eclipse">Museu do Eclipse</option>
+                      <option value="santa-casa">Santa Casa de Misericórdia</option>
+                      <option value="estadio-do-junco">Estádio do Junco</option>
+                      <option value="camara-municipal">Palácio João Barbosa (Câmara Municipal)</option>
                     </optgroup>
                   </select>
                 </div>
@@ -465,13 +470,14 @@
       </div>
     </section>
 
-    <!-- Próximas praças (agora clicáveis para já receberem memórias da população!) -->
+    <!-- Próximas paradas (8 marcos históricos abertos para receber memórias da população!) -->
     <section class="band" id="proximas" aria-labelledby="titulo-proximas">
       <div class="wrap">
         <div class="section-head" data-reveal>
           <div>
-            <h2 class="section-title" id="titulo-proximas">Próximas paradas da nossa conversa</h2>
-            <p class="section-lead">A caminhada continua! Esses lugares já foram fotografados e você já pode clicar em qualquer um deles para deixar sua lembrança no mural.</p>
+            <p class="hand-note">A cidade inteira tem história pra contar</p>
+            <h2 class="section-title" id="titulo-proximas" style="margin-top: 4px;">Próximas paradas da nossa conversa</h2>
+            <p class="section-lead">Esses marcos históricos de Sobral ainda vão ganhar entrevistas completas em campo — mas você já pode clicar em qualquer um deles para compartilhar suas lembranças e conversar com outros moradores no mural!</p>
           </div>
         </div>
 
@@ -483,7 +489,7 @@
             <div class="next-listen-body">
               <h3>Teatro São João</h3>
               <p>Aberto desde 1880, palco de peças, músicas e noites inesquecíveis no coração de Sobral.</p>
-              <span class="listen-badge"><i class="fa-solid fa-pen-fancy" aria-hidden="true"></i> Contar memória daqui</span>
+              <span class="listen-badge" data-upcoming-count="teatro-sao-joao"><i class="fa-solid fa-pen-fancy" aria-hidden="true"></i> Contar memória daqui</span>
             </div>
           </a>
 
@@ -494,7 +500,7 @@
             <div class="next-listen-body">
               <h3>Estação Ferroviária</h3>
               <p>Lugar de despedidas, chegadas de trem e histórias de quem viajou pelos trilhos do Ceará.</p>
-              <span class="listen-badge"><i class="fa-solid fa-pen-fancy" aria-hidden="true"></i> Contar memória daqui</span>
+              <span class="listen-badge" data-upcoming-count="estacao-ferroviaria"><i class="fa-solid fa-pen-fancy" aria-hidden="true"></i> Contar memória daqui</span>
             </div>
           </a>
 
@@ -505,9 +511,105 @@
             <div class="next-listen-body">
               <h3>Igreja do Rosário</h3>
               <p>Uma das igrejas mais antigas da cidade, guardando histórias de fé, casamentos e procissões.</p>
-              <span class="listen-badge"><i class="fa-solid fa-pen-fancy" aria-hidden="true"></i> Contar memória daqui</span>
+              <span class="listen-badge" data-upcoming-count="igreja-do-rosario"><i class="fa-solid fa-pen-fancy" aria-hidden="true"></i> Contar memória daqui</span>
             </div>
           </a>
+
+          <a class="next-listen-card next-listen-card--interactive" href="#participar" data-prefill-place="museu-dom-jose" data-prefill-label="o Museu Dom José" data-reveal>
+            <div class="next-listen-img">
+              <img src="media/museu-dom-jose.webp" alt="Fachada cor-de-rosa do sobrado histórico do Museu Dom José em Sobral" loading="lazy" width="1000" height="750" />
+            </div>
+            <div class="next-listen-body">
+              <h3>Museu Dom José</h3>
+              <p>Sobrado de 1844 que abriga um dos maiores acervos de arte sacra e memória doméstica do país.</p>
+              <span class="listen-badge" data-upcoming-count="museu-dom-jose"><i class="fa-solid fa-pen-fancy" aria-hidden="true"></i> Contar memória daqui</span>
+            </div>
+          </a>
+
+          <a class="next-listen-card next-listen-card--interactive" href="#participar" data-prefill-place="museu-do-eclipse" data-prefill-label="o Museu do Eclipse" data-reveal>
+            <div class="next-listen-img">
+              <img src="media/museu-do-eclipse.webp" alt="Vista aérea do Museu do Eclipse e da Praça do Patrocínio em Sobral" loading="lazy" width="1000" height="750" />
+            </div>
+            <div class="next-listen-body">
+              <h3>Museu do Eclipse</h3>
+              <p>Guarda o marco do Eclipse de 1919, quando Sobral entrou na história mundial comprovando a teoria de Einstein.</p>
+              <span class="listen-badge" data-upcoming-count="museu-do-eclipse"><i class="fa-solid fa-pen-fancy" aria-hidden="true"></i> Contar memória daqui</span>
+            </div>
+          </a>
+
+          <a class="next-listen-card next-listen-card--interactive" href="#participar" data-prefill-place="santa-casa" data-prefill-label="a Santa Casa de Misericórdia" data-reveal>
+            <div class="next-listen-img">
+              <img src="media/santa-casa.webp" alt="Fachada histórica amarela da Santa Casa de Misericórdia de Sobral" loading="lazy" width="1000" height="750" />
+            </div>
+            <div class="next-listen-body">
+              <h3>Santa Casa de Misericórdia</h3>
+              <p>Inaugurada em 1925, cenário de nascimentos, trabalho dedicado e histórias de cuidado de toda a Zona Norte.</p>
+              <span class="listen-badge" data-upcoming-count="santa-casa"><i class="fa-solid fa-pen-fancy" aria-hidden="true"></i> Contar memória daqui</span>
+            </div>
+          </a>
+
+          <a class="next-listen-card next-listen-card--interactive" href="#participar" data-prefill-place="estadio-do-junco" data-prefill-label="o Estádio do Junco" data-reveal>
+            <div class="next-listen-img">
+              <img src="media/estadio-do-junco.webp" alt="Estádio do Junco iluminado à noite com arquibancadas cheias em Sobral" loading="lazy" width="800" height="600" />
+            </div>
+            <div class="next-listen-body">
+              <h3>Estádio do Junco</h3>
+              <p>Casa do Guarany de Sobral, o Cacique do Vale: palco de domingos de arquibancada cheia e da taça de 2010.</p>
+              <span class="listen-badge" data-upcoming-count="estadio-do-junco"><i class="fa-solid fa-pen-fancy" aria-hidden="true"></i> Contar memória daqui</span>
+            </div>
+          </a>
+
+          <a class="next-listen-card next-listen-card--interactive" href="#participar" data-prefill-place="camara-municipal" data-prefill-label="o Palácio João Barbosa (Câmara Municipal)" data-reveal>
+            <div class="next-listen-img">
+              <img src="media/camara-municipal.webp" alt="Fachada amarela do Palácio João Barbosa, Câmara Municipal de Sobral, com a Serra da Meruoca ao fundo" loading="lazy" width="1000" height="750" />
+            </div>
+            <div class="next-listen-body">
+              <h3>Palácio João Barbosa</h3>
+              <p>Sede histórica da Câmara Municipal na Praça Dom José, testemunha de debates e atos cívicos sobralenses.</p>
+              <span class="listen-badge" data-upcoming-count="camara-municipal"><i class="fa-solid fa-pen-fancy" aria-hidden="true"></i> Contar memória daqui</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre o projeto e a Extensão de Arquitetura e Urbanismo da Faculdade Luciano Feijão -->
+    <section class="band band-alvorada" id="sobre-projeto" aria-labelledby="titulo-sobre-projeto">
+      <div class="wrap">
+        <div class="project-about-card" data-reveal>
+          <div class="project-about-lead">
+            <div class="project-flf-badge">
+              <img src="media/logo-flf.png" alt="Faculdade Luciano Feijão" loading="lazy" width="600" height="229" />
+              <span>Extensão Universitária · Arquitetura e Urbanismo</span>
+            </div>
+            <h2 class="section-title" id="titulo-sobre-projeto" style="margin-top: 14px;">Por que este site foi criado?</h2>
+            <p class="section-lead"><strong>Sobral, Lugar de Memória</strong> é um projeto de extensão desenvolvido por estudantes do curso de <strong>Arquitetura e Urbanismo da Faculdade Luciano Feijão (FLF)</strong>, na disciplina <em>Tópico Interdisciplinar de Extensão 2</em>, em Sobral (CE).</p>
+            <p class="project-about-body">A cidade não é feita apenas de fachadas, calçadas e monumentos tombados — ela é feita, sobretudo, das pessoas que caminharam, brincaram, namoraram, trabalharam e envelheceram nesses espaços. Este site foi pensado como uma ponte entre a universidade e a população: para escutar com calma os moradores de Sobral, registrar lembranças que muitas vezes não cabem nos livros oficiais e devolvê-las à própria cidade em formato aberto, vivo e acessível.</p>
+          </div>
+
+          <div class="project-pillars">
+            <div class="project-pillar">
+              <div class="project-pillar-icon" aria-hidden="true"><i class="fa-solid fa-ear-listen"></i></div>
+              <div>
+                <h3>Escuta afetiva em campo</h3>
+                <p>Entrevistas presenciais com moradores e revisão de álbuns antigos para valorizar a voz de quem construiu o cotidiano de Sobral.</p>
+              </div>
+            </div>
+            <div class="project-pillar">
+              <div class="project-pillar-icon" aria-hidden="true"><i class="fa-solid fa-landmark"></i></div>
+              <div>
+                <h3>Patrimônio vivido</h3>
+                <p>Olhar a arquitetura e o urbanismo sobralenses a partir do uso real das praças, cinemas, igrejas, escolas e da beira do Rio Acaraú.</p>
+              </div>
+            </div>
+            <div class="project-pillar">
+              <div class="project-pillar-icon" aria-hidden="true"><i class="fa-solid fa-people-group"></i></div>
+              <div>
+                <h3>Acervo vivo e colaborativo</h3>
+                <p>Um espaço aberto para que novas gerações leiam essas memórias, descubram como a cidade mudou e deixem também o seu registro.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -546,7 +648,7 @@
     </div>
   </footer>
 
-  <script src="js/supabase-config.js?v=20261203b"></script>
-  <script src="js/site.js?v=20261203b"></script>
+  <script src="js/supabase-config.js?v=20261203c"></script>
+  <script src="js/site.js?v=20261203c"></script>
 </body>
 </html>
