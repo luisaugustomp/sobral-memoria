@@ -2846,10 +2846,10 @@ a.memory-place-chip:hover {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   PAINEL ADMINISTRATIVO (/admin/)
+   PAINEL ADMINISTRATIVO (/admin/) — Paleta Pastel Sobralense
    ═══════════════════════════════════════════════════════════════════════ */
 .admin-body {
-  background-color: var(--pastel-suave);
+  background-color: var(--bg-page);
 }
 
 .admin-header-actions {
@@ -2860,23 +2860,46 @@ a.memory-place-chip:hover {
 }
 
 .admin-main {
-  padding: clamp(24px, 4vw, 44px) 0 64px;
+  padding: 0 0 72px;
+}
+
+.admin-hero-band {
+  background-color: var(--pastel-alvorada);
+  border-bottom: 1.5px solid #CCE2E8;
+  padding: clamp(26px, 4vw, 44px) 0;
+}
+
+.admin-hero-sub {
+  margin-top: 8px;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 58ch;
+}
+
+.admin-dash-body {
+  padding-top: clamp(24px, 3.5vw, 34px);
 }
 
 .admin-login-wrap {
   display: flex;
   justify-content: center;
-  padding-top: clamp(16px, 4vw, 48px);
+  padding: clamp(36px, 7vw, 76px) 18px;
+  background-color: var(--pastel-estacao);
+  min-height: calc(100vh - 67px);
+  align-items: flex-start;
+  max-width: none;
 }
 
 .admin-login-card {
   width: 100%;
-  max-width: 440px;
+  max-width: 450px;
   background-color: var(--bg-page);
   border: 1.5px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: clamp(24px, 4vw, 36px);
-  box-shadow: 0 12px 32px rgba(38, 33, 32, 0.06);
+  padding: clamp(26px, 4vw, 38px);
+  box-shadow: 0 16px 38px rgba(38, 33, 32, 0.07);
 }
 
 .admin-login-head {
@@ -2890,7 +2913,7 @@ a.memory-place-chip:hover {
 
 .admin-login-head h1 {
   font-family: var(--font-display);
-  font-size: 1.55rem;
+  font-size: 1.6rem;
   font-weight: 800;
   color: var(--ink);
 }
@@ -2948,13 +2971,12 @@ a.memory-place-chip:hover {
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 22px;
 }
 
 .admin-export-quick {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
 }
 
 .admin-kpis {
@@ -2964,9 +2986,15 @@ a.memory-place-chip:hover {
   margin-bottom: 24px;
 }
 
-@media (max-width: 820px) {
+@media (max-width: 880px) {
   .admin-kpis {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-kpis {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -2976,55 +3004,106 @@ a.memory-place-chip:hover {
   border-radius: var(--radius-md);
   padding: 18px 20px;
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.admin-kpi--alert.has-alert {
-  background-color: var(--pastel-teatro);
-  border-color: #E3B5C1;
-}
-
-.admin-kpi-label {
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--ink-muted);
-  display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 14px;
 }
 
-.admin-kpi-label i {
+.admin-kpi-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+  background-color: var(--bg-page);
+}
+
+.admin-kpi--rosa {
+  background-color: var(--pastel-teatro);
+  border-color: #ECCBD3;
+}
+.admin-kpi--rosa .admin-kpi-icon {
   color: var(--accent-rosa);
 }
 
+.admin-kpi--azul {
+  background-color: var(--pastel-alvorada);
+  border-color: #C7E0E6;
+}
+.admin-kpi--azul .admin-kpi-icon {
+  color: var(--accent-azul);
+}
+
+.admin-kpi--estacao {
+  background-color: var(--pastel-estacao);
+  border-color: #EBD8AC;
+}
+.admin-kpi--estacao .admin-kpi-icon {
+  color: var(--accent-ocre);
+}
+
+.admin-kpi--verde {
+  background-color: var(--pastel-praca);
+  border-color: #C4DFCD;
+}
+.admin-kpi--verde .admin-kpi-icon {
+  color: var(--accent-verde);
+}
+
+.admin-kpi--alert.has-alert {
+  background-color: #FCE0E7;
+  border-color: var(--accent-rosa);
+}
+.admin-kpi--alert.has-alert .admin-kpi-icon {
+  background-color: var(--accent-rosa);
+  color: #FFFFFF;
+}
+
+.admin-kpi-label {
+  display: block;
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
 .admin-kpi-val {
+  display: block;
   font-family: var(--font-display);
-  font-size: 2rem;
+  font-size: 1.9rem;
   font-weight: 800;
   color: var(--ink);
   line-height: 1.1;
+  margin-top: 2px;
 }
 
 .admin-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .admin-tab {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background-color: var(--bg-page);
+  background-color: var(--pastel-suave);
   color: var(--ink-soft);
   border: 1.5px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 10px 18px;
   font-size: 0.92rem;
   font-weight: 700;
-  transition: background-color var(--dur-fast) var(--ease-quick), color var(--dur-fast) var(--ease-quick);
+  transition: background-color var(--dur-fast) var(--ease-quick),
+              border-color var(--dur-fast) var(--ease-quick),
+              color var(--dur-fast) var(--ease-quick);
+}
+
+.admin-tab:hover {
+  border-color: var(--accent-azul);
+  color: var(--accent-azul-deep);
 }
 
 .admin-tab.is-active {
@@ -3039,7 +3118,23 @@ a.memory-place-chip:hover {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1.5px solid var(--border);
+}
+
+.wall-empty--illustrated img {
+  width: min(210px, 60%);
+  height: auto;
+  border-radius: 14px;
+  margin-bottom: 4px;
+}
+
+.wall-empty-sub {
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  max-width: 48ch;
+  line-height: 1.55;
 }
 
 .admin-status-pills,

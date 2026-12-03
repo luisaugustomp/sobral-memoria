@@ -240,9 +240,10 @@
 
     if (list.length === 0) {
       container.innerHTML = `
-        <div class="wall-empty">
-          <i class="fa-regular fa-folder-open" aria-hidden="true"></i>
-          <p>Nenhuma memória encontrada com este filtro.</p>
+        <div class="wall-empty wall-empty--illustrated">
+          <img src="../media/ilustracao-memorias-sobral.webp" alt="" width="220" height="165" />
+          <p><strong>Nenhuma memória encontrada com este filtro.</strong></p>
+          <p class="wall-empty-sub">Assim que os moradores começarem a publicar relatos no site, eles aparecerão aqui para você aprovar, destacar, responder ou moderar.</p>
         </div>
       `;
       return;
