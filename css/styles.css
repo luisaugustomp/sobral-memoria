@@ -71,6 +71,10 @@
   padding: 0;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   font-size: 16px;
   scroll-behavior: smooth;
@@ -2351,6 +2355,10 @@ a.next-listen-card--interactive:hover .listen-badge {
   gap: 8px;
 }
 
+.community-counters.is-empty {
+  display: none;
+}
+
 .counter-pill {
   display: inline-flex;
   align-items: center;
@@ -2432,8 +2440,16 @@ a.next-listen-card--interactive:hover .listen-badge {
   background: transparent;
   font-size: 0.9rem;
   color: var(--ink);
-  width: 210px;
+  width: 220px;
   padding: 8px 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.wall-search input::-webkit-search-decoration,
+.wall-search input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .wall-search input:focus {

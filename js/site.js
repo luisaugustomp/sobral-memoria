@@ -405,13 +405,20 @@
       el.classList.add('is-loaded');
     });
 
-    // 3. Totais da comunidade na capa
+    // 3. Totais da comunidade na capa (só exibe a barra quando houver interações)
     const elLikes = document.querySelector('[data-stat-total="likes"]');
     const elMems = document.querySelector('[data-stat-total="memories"]');
     const elReplies = document.querySelector('[data-stat-total="replies"]');
+    const totalSum =
+      (communityState.totals.story_likes || 0) +
+      (communityState.totals.memories || 0) +
+      (communityState.totals.replies || 0);
     if (elLikes) elLikes.textContent = String(communityState.totals.story_likes || 0);
     if (elMems) elMems.textContent = String(communityState.totals.memories || 0);
     if (elReplies) elReplies.textContent = String(communityState.totals.replies || 0);
+    document.querySelectorAll('.community-counters').forEach((box) => {
+      box.classList.toggle('is-empty', totalSum === 0);
+    });
 
     // 4. Aviso opcional do topo
     if (communityState.settings.site_notice) {
